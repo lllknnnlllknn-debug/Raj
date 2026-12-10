@@ -20,10 +20,9 @@ body{
              radial-gradient(ellipse at 90% 14%,rgba(139,92,246,.20),transparent 44%),
              radial-gradient(ellipse at 50% 100%,rgba(6,182,212,.14),transparent 48%),var(--bg);
 }
-button,input,label{font:inherit}
+button,input,label,select{font:inherit}
 .container{width:100%;max-width:740px;margin:0 auto}
 
-/* ==================== DREAM GAMERZ VIP LOGIN GATE ==================== */
 .vip-gate-wrap{
   min-height:calc(100vh - 54px);
   display:flex;align-items:center;justify-content:center;
@@ -204,6 +203,7 @@ button,input,label{font:inherit}
 }
 .step-title{font-size:10px;font-weight:900;letter-spacing:.7px;color:#67e8f9;margin-bottom:8px;display:block}
 .zip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 6px}
+.zip-grid.single-col{grid-template-columns:1fr}
 .zip-slot{background:#071018;border:1px dashed rgba(34,211,238,.40);border-radius:12px;padding:10px}
 .zip-slot-title{font-size:10px;font-weight:900;letter-spacing:.7px;margin-bottom:7px;display:block}
 .zip-on-title{color:#34d399}
@@ -281,7 +281,6 @@ button,input,label{font:inherit}
 </head>
 <body>
 <main class="container">
-  <!-- DREAM GAMERZ VIP LOGIN GATE -->
   <div class="vip-gate-wrap" id="loginGate">
     <section class="vip-card" aria-label="DREAM GAMERZ VIP Gate">
       <span class="vip-pill">DREAM GAMERZ • VIP GATE</span>
@@ -301,7 +300,6 @@ button,input,label{font:inherit}
     </section>
   </div>
 
-  <!-- MAIN ADMIN PANEL (HIDDEN UNTIL PASSPORT VERIFIED) -->
   <div id="adminShell" style="display:none">
     <section class="card header">
       <div class="brand">
@@ -338,9 +336,9 @@ button,input,label{font:inherit}
 
     <div class="menu-panel active" id="menu1">
       <section class="card">
-        <h2 class="section-title">Menu 1 — File Update System (ON ZIP / OFF ZIP / HEX HOLOGRAM)</h2>
+        <h2 class="section-title">Menu 1 — File Update System (ON/OFF ZIP / ON ONLY / HEX HOLOGRAM)</h2>
         <p class="notice" style="margin-top:0;margin-bottom:12px">
-          Fixed buttons: <b>DRAG HEADSHOT 80%</b>, <b>BODY HEADSHOT 90</b>, <b>WHITE HOLOGRAM</b>. Kisi bhi uploaded ZIP ko hatane ke liye <b>DELETE ZIP</b> dabao, phir neeche <b>PUSH LIVE</b> dabao.
+          Fixed buttons: <b>DRAG HEADSHOT 80%</b>, <b>BODY HEADSHOT 90</b>, <b>WHITE HOLOGRAM</b>. Har button mein aap <b>ON/OFF + TIMER</b> ya <b>ON ONLY (NO OFF / NO TIMER)</b> apni marzi se chun sakte hain, phir <b>PUSH LIVE</b> dabao.
         </p>
 
         <button type="button" class="btn btn-green btn-full" id="addNewButtonBtn" style="margin-bottom:12px;font-size:15px">＋ ADD NEW BUTTON</button>
@@ -349,11 +347,18 @@ button,input,label{font:inherit}
         <div class="mod-box">
           <div class="mod-head">
             <span class="mod-name">DRAG HEADSHOT 80%</span>
-            <span class="mod-tag">ON + OFF ZIP</span>
+            <span class="mod-tag" id="hs80ModeTag">ON + OFF ZIP</span>
           </div>
           <div class="field-gap">
             <label class="field-label" for="hs80Label">Button Name</label>
             <input class="field" type="text" id="hs80Label" value="DRAG HEADSHOT 80%">
+          </div>
+          <div class="field-gap">
+            <label class="field-label" for="hs80Mode">Button Action Mode (Old Button)</label>
+            <select class="field" id="hs80Mode" style="appearance:auto;-webkit-appearance:menulist">
+              <option value="toggle">ON/OFF + TIMER (NORMAL)</option>
+              <option value="on_only">ON ONLY — NO OFF / NO TIMER</option>
+            </select>
           </div>
           <div class="field-gap">
             <label class="field-label" for="hs80Folder">Paste Location (Folder Path)</label>
@@ -363,7 +368,7 @@ button,input,label{font:inherit}
             <label class="field-label" for="hs80FileName">Paste File Name</label>
             <input class="field" type="text" id="hs80FileName" value="assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D">
           </div>
-          <div class="zip-grid">
+          <div class="zip-grid" id="hs80ZipGrid">
             <div class="zip-slot">
               <span class="zip-slot-title zip-on-title">ON ZIP (BUTTON ON PAR PASTE)</span>
               <label class="btn btn-green btn-full" for="hs80OnZipFile">UPLOAD ON ZIP (GALLERY)</label>
@@ -371,7 +376,7 @@ button,input,label{font:inherit}
               <div class="zip-info" id="hs80OnZipInfo">No ON ZIP selected</div>
               <button type="button" class="btn btn-red btn-sm btn-full zip-del-btn" data-clear-zip="hs80_on">🗑 DELETE ON ZIP</button>
             </div>
-            <div class="zip-slot">
+            <div class="zip-slot" id="hs80OffSlot">
               <span class="zip-slot-title zip-off-title">OFF ZIP (BUTTON OFF PAR PASTE)</span>
               <label class="btn btn-amber btn-full" for="hs80OffZipFile">UPLOAD OFF ZIP (GALLERY)</label>
               <input type="file" id="hs80OffZipFile" accept=".zip,application/zip,application/x-zip-compressed,*/*" style="display:none">
@@ -384,11 +389,18 @@ button,input,label{font:inherit}
         <div class="mod-box">
           <div class="mod-head">
             <span class="mod-name">BODY HEADSHOT 90</span>
-            <span class="mod-tag">ON + OFF ZIP</span>
+            <span class="mod-tag" id="bh90ModeTag">ON + OFF ZIP</span>
           </div>
           <div class="field-gap">
             <label class="field-label" for="bh90Label">Button Name</label>
             <input class="field" type="text" id="bh90Label" value="BODY HEADSHOT 90">
+          </div>
+          <div class="field-gap">
+            <label class="field-label" for="bh90Mode">Button Action Mode (Old Button)</label>
+            <select class="field" id="bh90Mode" style="appearance:auto;-webkit-appearance:menulist">
+              <option value="toggle">ON/OFF + TIMER (NORMAL)</option>
+              <option value="on_only">ON ONLY — NO OFF / NO TIMER</option>
+            </select>
           </div>
           <div class="field-gap">
             <label class="field-label" for="bh90Folder">Paste Location (Folder Path)</label>
@@ -398,7 +410,7 @@ button,input,label{font:inherit}
             <label class="field-label" for="bh90FileName">Paste File Name</label>
             <input class="field" type="text" id="bh90FileName" value="assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D">
           </div>
-          <div class="zip-grid">
+          <div class="zip-grid" id="bh90ZipGrid">
             <div class="zip-slot">
               <span class="zip-slot-title zip-on-title">ON ZIP (BUTTON ON PAR PASTE)</span>
               <label class="btn btn-green btn-full" for="bh90OnZipFile">UPLOAD ON ZIP (GALLERY)</label>
@@ -406,7 +418,7 @@ button,input,label{font:inherit}
               <div class="zip-info" id="bh90OnZipInfo">No ON ZIP selected</div>
               <button type="button" class="btn btn-red btn-sm btn-full zip-del-btn" data-clear-zip="bh90_on">🗑 DELETE ON ZIP</button>
             </div>
-            <div class="zip-slot">
+            <div class="zip-slot" id="bh90OffSlot">
               <span class="zip-slot-title zip-off-title">OFF ZIP (BUTTON OFF PAR PASTE)</span>
               <label class="btn btn-amber btn-full" for="bh90OffZipFile">UPLOAD OFF ZIP (GALLERY)</label>
               <input type="file" id="bh90OffZipFile" accept=".zip,application/zip,application/x-zip-compressed,*/*" style="display:none">
@@ -419,11 +431,18 @@ button,input,label{font:inherit}
         <div class="mod-box">
           <div class="mod-head">
             <span class="mod-name">WHITE HOLOGRAM (2-STEP HEX EDITOR)</span>
-            <span class="mod-tag">FIND &rarr; EDIT &rarr; FIND NEXT &rarr; EDIT</span>
+            <span class="mod-tag" id="holoModeTag">FIND &rarr; EDIT &rarr; FIND NEXT &rarr; EDIT</span>
           </div>
           <div class="field-gap">
             <label class="field-label" for="holoLabel">Button Name</label>
             <input class="field" type="text" id="holoLabel" value="WHITE HOLOGRAM">
+          </div>
+          <div class="field-gap">
+            <label class="field-label" for="holoMode">Button Action Mode (Old Button)</label>
+            <select class="field" id="holoMode" style="appearance:auto;-webkit-appearance:menulist">
+              <option value="toggle">ON/OFF + TIMER (NORMAL)</option>
+              <option value="on_only">ON ONLY — NO OFF / NO TIMER</option>
+            </select>
           </div>
           <div class="field-gap">
             <label class="field-label" for="holoFolder">Paste Location (Folder Path)</label>
@@ -532,18 +551,8 @@ const SERVER_GATE_NODE = "admin_security/server_gate";
 const SESSION_AUTH_KEY = `dream_gamerz_passport_ok_${btoa(DB_URL).replace(/[^A-Za-z0-9]/g, "")}`;
 
 const KEY_FIELD_NAMES = new Set([
-  "bound_id",
-  "bound_device",
-  "device_bound_at",
-  "active",
-  "status",
-  "days",
-  "duration_label",
-  "created_at",
-  "expiry",
-  "utr",
-  "payer_name",
-  "key"
+  "bound_id", "bound_device", "device_bound_at", "active", "status",
+  "days", "duration_label", "created_at", "expiry", "utr", "payer_name", "key"
 ]);
 
 let selectedDays = 0.5;
@@ -558,14 +567,8 @@ let revokedSet = new Set();
 const pendingDeletes = new Set();
 
 const zipStore = {
-  hs80_on: "",
-  hs80_off: "",
-  bh90_on: "",
-  bh90_off: "",
-  clear_hs80_on: false,
-  clear_hs80_off: false,
-  clear_bh90_on: false,
-  clear_bh90_off: false
+  hs80_on: "", hs80_off: "", bh90_on: "", bh90_off: "",
+  clear_hs80_on: false, clear_hs80_off: false, clear_bh90_on: false, clear_bh90_off: false
 };
 let customButtons = {};
 
@@ -573,7 +576,7 @@ const $ = id => document.getElementById(id);
 
 function showToast(message, ms=3500){
   const box=$("toastBox");
-  if(!box) { try{ alert(message); }catch(_){} return; }
+  if(!box) return;
   clearTimeout(toastTimer);
   box.textContent=String(message||"");
   box.style.display="block";
@@ -589,16 +592,33 @@ function showToast(message, ms=3500){
   }, ms);
 }
 
-// ==================== SERVER-WIDE DREAM GAMERZ PASSPORT GATE ====================
-function isAuthenticated(){
-  return sessionStorage.getItem(SESSION_AUTH_KEY) === "1";
+function syncFixedModeUi(modeSelectId, offSlotId, zipGridId, tagId, defaultTag){
+  const sel = $(modeSelectId);
+  const offSlot = $(offSlotId);
+  const zGrid = $(zipGridId);
+  const tagEl = $(tagId);
+  const isOnOnly = sel && sel.value === "on_only";
+  if(offSlot) offSlot.style.display = isOnOnly ? "none" : "";
+  if(zGrid) zGrid.classList.toggle("single-col", Boolean(isOnOnly));
+  if(tagEl) tagEl.textContent = isOnOnly ? "ON ONLY (NO OFF / NO TIMER)" : defaultTag;
 }
 
+["hs80", "bh90", "holo"].forEach(prefix=>{
+  const el = $(prefix + "Mode");
+  if(el){
+    el.addEventListener("change", ()=>{
+      if(prefix === "hs80") syncFixedModeUi("hs80Mode","hs80OffSlot","hs80ZipGrid","hs80ModeTag","ON + OFF ZIP");
+      if(prefix === "bh90") syncFixedModeUi("bh90Mode","bh90OffSlot","bh90ZipGrid","bh90ModeTag","ON + OFF ZIP");
+      if(prefix === "holo") syncFixedModeUi("holoMode",null,null,"holoModeTag","FIND → EDIT → FIND NEXT → EDIT");
+    });
+  }
+});
+
+function isAuthenticated(){ return sessionStorage.getItem(SESSION_AUTH_KEY) === "1"; }
+
 function showLoginScreen(errMsg=""){
-  clearInterval(refreshTimer);
-  clearInterval(clockTimer);
-  refreshTimer = null;
-  clockTimer = null;
+  clearInterval(refreshTimer); clearInterval(clockTimer);
+  refreshTimer = null; clockTimer = null;
   $("adminShell").style.display = "none";
   $("loginGate").style.display = "flex";
   $("passportInput").type = "password";
@@ -610,19 +630,13 @@ async function ensureServerGateRecord(){
   try{
     const existing = await db(SERVER_GATE_NODE);
     if(!existing || typeof existing !== "object"){
-      await db(SERVER_GATE_NODE, "PUT", {
-        gate_enabled: true,
-        admin_brand: "DREAM GAMERZ",
-        updated_at: Date.now()
-      });
+      await db(SERVER_GATE_NODE, "PUT", { gate_enabled: true, admin_brand: "DREAM GAMERZ", updated_at: Date.now() });
     }
   }catch(_){}
 }
 
 async function unlockRajPanel(fromSavedSession=false){
-  if(!fromSavedSession){
-    await ensureServerGateRecord();
-  }
+  if(!fromSavedSession) await ensureServerGateRecord();
   sessionStorage.setItem(SESSION_AUTH_KEY, "1");
   $("passportInput").value = "";
   $("passportInput").type = "password";
@@ -653,15 +667,9 @@ $("loginForm").addEventListener("submit", async e=>{
   const errEl = $("authError");
   const btn = $("unlockBtn");
   if(entered === ADMIN_PASSPORT){
-    btn.disabled = true;
-    btn.textContent = "VERIFYING...";
-    try{
-      await unlockRajPanel(false);
-      showToast("DREAM GAMERZ UNLOCKED");
-    }finally{
-      btn.disabled = false;
-      btn.textContent = "UNLOCK PANEL";
-    }
+    btn.disabled = true; btn.textContent = "VERIFYING...";
+    try{ await unlockRajPanel(false); showToast("DREAM GAMERZ UNLOCKED"); }
+    finally{ btn.disabled = false; btn.textContent = "UNLOCK PANEL"; }
   }else{
     errEl.textContent = "Invalid password! Sirf DREAM GAMERZ admin login kar sakta hai.";
   }
@@ -669,7 +677,6 @@ $("loginForm").addEventListener("submit", async e=>{
 
 $("lockBtn").addEventListener("click", lockRajPanel);
 
-// ==================== PANEL NAVIGATION & LOGIC ====================
 function switchMenu(menuId){
   if(!isAuthenticated()) return showLoginScreen("Please login with Dream first.");
   document.querySelectorAll("#menuTabs .menu-tab").forEach(tab=>{
@@ -724,10 +731,7 @@ function bindZipUploader(inputId, infoId, storeKey, clearFlagKey, tagLabel){
       zipStore[clearFlagKey]=false;
       $(infoId).textContent=`${tagLabel}: ${file.name} (${Math.max(1,Math.round(file.size/1024))} KB)`;
       showToast(`SUCCESS: ${tagLabel} LOADED`);
-    }catch(err){
-      console.error(err);
-      showToast("ZIP FILE READ FAILED");
-    }
+    }catch(err){ console.error(err); showToast("ZIP FILE READ FAILED"); }
   });
 }
 bindZipUploader("hs80OnZipFile","hs80OnZipInfo","hs80_on","clear_hs80_on","ON ZIP");
@@ -762,14 +766,21 @@ const DEF_ZIP_FILE="assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D";
 const DEF_HEX_FOLDER="/data/user/0/com.dts.freefiremax/files";
 const DEF_HEX_FILE="split_asset_pack_install_time.apk.pdcache";
 
+function getCustomSelectValue(cfg){
+  if(cfg.on_only) return "on_only";
+  return cfg.zip_supported === false ? "hex" : "zip";
+}
+
 function customCardHTML(id,cfg){
-  const isZip=cfg.zip_supported!==false;
-  const sel=(v)=>(v===(isZip?"zip":"hex")?"selected":"");
-  const v=(x)=>safeText(x||"");
+  const curType = getCustomSelectValue(cfg);
+  const isOnOnly = curType === "on_only";
+  const isHex = curType === "hex";
+  const sel = (v)=>(v===curType?"selected":"");
+  const v = (x)=>safeText(x||"");
   return `<div class="mod-box" data-card="${id}" style="border-color:rgba(52,211,153,.55);box-shadow:0 0 18px rgba(52,211,153,.15)">
     <div class="mod-head">
       <span class="mod-name">${v(cfg.label)||"NEW BUTTON"}</span>
-      <span class="mod-tag">${cfg._live?"● LIVE":"NEW — PUSH LIVE"}</span>
+      <span class="mod-tag">${isOnOnly?"ON ONLY (NO OFF / NO TIMER)":(cfg._live?"● LIVE":"NEW — PUSH LIVE")}</span>
     </div>
     <div class="field-gap">
       <label class="field-label">Button Name</label>
@@ -779,6 +790,7 @@ function customCardHTML(id,cfg){
       <label class="field-label">Button Type</label>
       <select class="field" data-cid="${id}" data-f="type" style="appearance:auto;-webkit-appearance:menulist">
         <option value="zip" ${sel("zip")}>NORMAL BUTTON — ON/OFF ZIP</option>
+        <option value="on_only" ${sel("on_only")}>ON ONLY BUTTON — NO OFF / NO TIMER</option>
         <option value="hex" ${sel("hex")}>HOLOGRAM / HEX BUTTON — Find → Edit</option>
       </select>
     </div>
@@ -790,8 +802,8 @@ function customCardHTML(id,cfg){
       <label class="field-label">Paste File Name</label>
       <input class="field" type="text" data-cid="${id}" data-f="fileName" value="${v(cfg.fileName)}">
     </div>
-    ${isZip?`
-    <div class="zip-grid">
+    ${!isHex?`
+    <div class="zip-grid ${isOnOnly?"single-col":""}">
       <div class="zip-slot">
         <span class="zip-slot-title zip-on-title">ON ZIP (BUTTON ON PAR PASTE)</span>
         <label class="btn btn-green btn-full" for="cz_on_${id}">UPLOAD ON ZIP (GALLERY)</label>
@@ -799,13 +811,14 @@ function customCardHTML(id,cfg){
         <div class="zip-info" id="cz_on_info_${id}">${cfg.on_zip_base64?(cfg._onName||"ON ZIP ready ✓"):"No ON ZIP selected"}</div>
         <button type="button" class="btn btn-red btn-sm btn-full zip-del-btn" data-clear-custom-zip="${id}" data-zip-key="on_zip_base64">🗑 DELETE ON ZIP</button>
       </div>
+      ${!isOnOnly?`
       <div class="zip-slot">
         <span class="zip-slot-title zip-off-title">OFF ZIP (BUTTON OFF PAR PASTE)</span>
         <label class="btn btn-amber btn-full" for="cz_off_${id}">UPLOAD OFF ZIP (GALLERY)</label>
         <input type="file" id="cz_off_${id}" data-cid="${id}" data-zip="off_zip_base64" accept=".zip,application/zip,application/x-zip-compressed,*/*" style="display:none">
         <div class="zip-info" id="cz_off_info_${id}">${cfg.off_zip_base64?(cfg._offName||"OFF ZIP ready ✓"):"No OFF ZIP selected"}</div>
         <button type="button" class="btn btn-red btn-sm btn-full zip-del-btn" data-clear-custom-zip="${id}" data-zip-key="off_zip_base64">🗑 DELETE OFF ZIP</button>
-      </div>
+      </div>`:""}
     </div>`:`
     <div class="step-box">
       <span class="step-title">HEX PAIR 1</span>
@@ -834,7 +847,7 @@ function renderCustomBtnList(){
 
 $("addNewButtonBtn").addEventListener("click",()=>{
   const id="custom_"+Date.now().toString(36);
-  customButtons[id]={label:"",folder:DEF_ZIP_FOLDER,fileName:DEF_ZIP_FILE,zip_supported:true,custom:true,on_zip_base64:"",off_zip_base64:"",_live:false};
+  customButtons[id]={label:"",folder:DEF_ZIP_FOLDER,fileName:DEF_ZIP_FILE,zip_supported:true,on_only:false,custom:true,on_zip_base64:"",off_zip_base64:"",_live:false};
   renderCustomBtnList();
   window.scrollTo({top:0,behavior:"smooth"});
   const first=document.querySelector('#customCards [data-f="label"]');
@@ -857,10 +870,27 @@ $("customCards").addEventListener("change",async e=>{
   if(!id||!customButtons[id]) return;
   if(el.getAttribute("data-f")==="type"){
     const cfg=customButtons[id];
-    const zip=el.value==="zip";
-    cfg.zip_supported=zip;
-    if(zip){ cfg.folder=DEF_ZIP_FOLDER; cfg.fileName=DEF_ZIP_FILE; delete cfg.pairs; }
-    else{ cfg.folder=DEF_HEX_FOLDER; cfg.fileName=DEF_HEX_FILE; }
+    const modeVal = el.value;
+    if(modeVal === "on_only"){
+      cfg.zip_supported = true;
+      cfg.on_only = true;
+      cfg.off_zip_base64 = "";
+      cfg._offName = "";
+      if(!cfg.folder) cfg.folder = DEF_ZIP_FOLDER;
+      if(!cfg.fileName) cfg.fileName = DEF_ZIP_FILE;
+      delete cfg.pairs;
+    }else if(modeVal === "hex"){
+      cfg.zip_supported = false;
+      cfg.on_only = false;
+      cfg.folder = DEF_HEX_FOLDER;
+      cfg.fileName = DEF_HEX_FILE;
+    }else{
+      cfg.zip_supported = true;
+      cfg.on_only = false;
+      if(!cfg.folder) cfg.folder = DEF_ZIP_FOLDER;
+      if(!cfg.fileName) cfg.fileName = DEF_ZIP_FILE;
+      delete cfg.pairs;
+    }
     renderCustomBtnList();
     return;
   }
@@ -923,18 +953,21 @@ function buildCustomConfigs(){
   for(const [id,c] of Object.entries(customButtons)){
     const label=String(c.label||"").trim();
     if(!label) return {error:"❌ BUTTON NAME DAALO",id};
-    const zip=c.zip_supported!==false;
+    const modeVal = getCustomSelectValue(c);
+    const isOnOnly = modeVal === "on_only";
+    const zip = modeVal !== "hex";
     const cfg={
       label,
       folder:String(c.folder||"").trim()||(zip?DEF_ZIP_FOLDER:DEF_HEX_FOLDER),
       fileName:String(c.fileName||"").trim()||"file.bin",
       zip_supported:zip,
+      on_only:isOnOnly,
       custom:true
     };
     if(zip){
       if(!c.on_zip_base64) return {error:"❌ \""+label+"\": PEHLE ON ZIP UPLOAD KARO",id};
       cfg.on_zip_base64=c.on_zip_base64;
-      cfg.off_zip_base64=c.off_zip_base64||"";
+      cfg.off_zip_base64=isOnOnly ? "" : (c.off_zip_base64||"");
     }else{
       const f1=String(c._f1||"").trim(),e1=String(c._e1||"").trim(),f2=String(c._f2||"").trim(),e2=String(c._e2||"").trim();
       if(!f1||!e1) return {error:"❌ \""+label+"\": HEX FIND + EDIT DAALO",id};
@@ -953,12 +986,17 @@ async function publishAllButtonConfigs(){
   const prevBh90=prevConfigs.body_headshot_90||{};
 
   const hs80Label=$("hs80Label").value.trim()||"DRAG HEADSHOT 80%";
+  const hs80OnOnly=$("hs80Mode").value==="on_only";
   const hs80Folder=$("hs80Folder").value.trim()||"/data/user/0/com.dts.freefiremax/files/contentcache/Compulsory/android/gameassetbundles/avatar";
   const hs80FileName=$("hs80FileName").value.trim()||"assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D";
+
   const bh90Label=$("bh90Label").value.trim()||"BODY HEADSHOT 90";
+  const bh90OnOnly=$("bh90Mode").value==="on_only";
   const bh90Folder=$("bh90Folder").value.trim()||"/data/user/0/com.dts.freefiremax/files/contentcache/Compulsory/android/gameassetbundles/avatar";
   const bh90FileName=$("bh90FileName").value.trim()||"assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D";
+
   const holoLabel=$("holoLabel").value.trim()||"WHITE HOLOGRAM";
+  const holoOnOnly=$("holoMode").value==="on_only";
   const holoFolder=$("holoFolder").value.trim()||"/data/user/0/com.dts.freefiremax/files";
   const holoFileName=$("holoFileName").value.trim()||"split_asset_pack_install_time.apk.pdcache";
   const find1=$("holoFind1").value.trim()||"b1fe63da2accef64a82dde86162deb99";
@@ -967,23 +1005,26 @@ async function publishAllButtonConfigs(){
   const edit2=$("holoEdit2").value.trim()||"b1fe63da2accef64a82dde86162deb99";
 
   const hs80OnVal = zipStore.hs80_on || (zipStore.clear_hs80_on ? "" : (prevHs80.on_zip_base64 || ""));
-  const hs80OffVal = zipStore.hs80_off || (zipStore.clear_hs80_off ? "" : (prevHs80.off_zip_base64 || ""));
+  const hs80OffVal = hs80OnOnly ? "" : (zipStore.hs80_off || (zipStore.clear_hs80_off ? "" : (prevHs80.off_zip_base64 || "")));
   const bh90OnVal = zipStore.bh90_on || (zipStore.clear_bh90_on ? "" : (prevBh90.on_zip_base64 || ""));
-  const bh90OffVal = zipStore.bh90_off || (zipStore.clear_bh90_off ? "" : (prevBh90.off_zip_base64 || ""));
+  const bh90OffVal = bh90OnOnly ? "" : (zipStore.bh90_off || (zipStore.clear_bh90_off ? "" : (prevBh90.off_zip_base64 || "")));
 
   const buttonConfigs={
     drag_headshot_80:{
       label:hs80Label, folder:hs80Folder, fileName:hs80FileName,
+      zip_supported:true, on_only:hs80OnOnly,
       on_zip_base64:hs80OnVal,
       off_zip_base64:hs80OffVal
     },
     body_headshot_90:{
       label:bh90Label, folder:bh90Folder, fileName:bh90FileName,
+      zip_supported:true, on_only:bh90OnOnly,
       on_zip_base64:bh90OnVal,
       off_zip_base64:bh90OffVal
     },
     white_hologram:{
       label:holoLabel, folder:holoFolder, fileName:holoFileName,
+      on_only:holoOnOnly,
       hologram_steps:[
         {step:1,find:find1,edit:edit1,use_find_next:false},
         {step:2,find:find2,edit:edit2,use_find_next:true}
@@ -1020,9 +1061,7 @@ async function publishAllButtonConfigs(){
 }
 
 async function db(path,method="GET",body){
-  if(!isAuthenticated() && method !== "GET"){
-    throw new Error("Unauthorized action");
-  }
+  if(!isAuthenticated() && method !== "GET") throw new Error("Unauthorized action");
   const options={method,headers:{"Content-Type":"application/json"}};
   if(body!==undefined) options.body=JSON.stringify(body);
   const response=await fetch(`${DB_URL}/${path}.json`,options);
@@ -1064,7 +1103,6 @@ async function purgeKeyEverywhere(rawKey){
   delete keyCache[normKey];
   await db(`revoked_keys/${enc}`,"PUT",true);
   await db(`keys/${enc}`,"DELETE");
-
   for(const [reqId, reqObj] of Object.entries(requestsCache)){
     const reqKey = String(reqObj?.key || "").trim().toUpperCase();
     if(reqKey === normKey){
@@ -1090,8 +1128,7 @@ async function purgeRequestEverywhere(reqId, reqObj={}){
 
 async function saveButtonConfigs(){
   const btn=$("saveButtonConfigsBtn");
-  btn.disabled=true;
-  btn.textContent="PUSHING LIVE UPDATE...";
+  btn.disabled=true; btn.textContent="PUSHING LIVE UPDATE...";
   try{
     await publishAllButtonConfigs();
     for(const id of Object.keys(customButtons)){
@@ -1114,8 +1151,7 @@ async function saveButtonConfigs(){
       showToast("LIVE UPDATE FAILED");
     }
   }finally{
-    btn.disabled=false;
-    btn.textContent="🚀 PUSH LIVE — ALL BUTTONS UPDATE";
+    btn.disabled=false; btn.textContent="🚀 PUSH LIVE — ALL BUTTONS UPDATE";
   }
 }
 $("saveButtonConfigsBtn").addEventListener("click",saveButtonConfigs);
@@ -1127,44 +1163,35 @@ async function loadButtonConfigs(){
     const bc=cfg.button_configs||cfg.hex_buttons||{};
     if(bc.drag_headshot_80){
       if(bc.drag_headshot_80.label) $("hs80Label").value=bc.drag_headshot_80.label;
+      $("hs80Mode").value = bc.drag_headshot_80.on_only ? "on_only" : "toggle";
       if(bc.drag_headshot_80.folder) $("hs80Folder").value=bc.drag_headshot_80.folder;
       if(bc.drag_headshot_80.fileName) $("hs80FileName").value=bc.drag_headshot_80.fileName;
       if(bc.drag_headshot_80.on_zip_base64){
         zipStore.hs80_on=bc.drag_headshot_80.on_zip_base64;
         $("hs80OnZipInfo").textContent="Saved ON ZIP ready in Firebase";
-      }else{
-        zipStore.hs80_on="";
-        $("hs80OnZipInfo").textContent="No ON ZIP selected";
-      }
+      }else{ zipStore.hs80_on=""; $("hs80OnZipInfo").textContent="No ON ZIP selected"; }
       if(bc.drag_headshot_80.off_zip_base64){
         zipStore.hs80_off=bc.drag_headshot_80.off_zip_base64;
         $("hs80OffZipInfo").textContent="Saved OFF ZIP ready in Firebase";
-      }else{
-        zipStore.hs80_off="";
-        $("hs80OffZipInfo").textContent="No OFF ZIP selected";
-      }
+      }else{ zipStore.hs80_off=""; $("hs80OffZipInfo").textContent="No OFF ZIP selected"; }
     }
     if(bc.body_headshot_90){
       if(bc.body_headshot_90.label) $("bh90Label").value=bc.body_headshot_90.label;
+      $("bh90Mode").value = bc.body_headshot_90.on_only ? "on_only" : "toggle";
       if(bc.body_headshot_90.folder) $("bh90Folder").value=bc.body_headshot_90.folder;
       if(bc.body_headshot_90.fileName) $("bh90FileName").value=bc.body_headshot_90.fileName;
       if(bc.body_headshot_90.on_zip_base64){
         zipStore.bh90_on=bc.body_headshot_90.on_zip_base64;
         $("bh90OnZipInfo").textContent="Saved ON ZIP ready in Firebase";
-      }else{
-        zipStore.bh90_on="";
-        $("bh90OnZipInfo").textContent="No ON ZIP selected";
-      }
+      }else{ zipStore.bh90_on=""; $("bh90OnZipInfo").textContent="No ON ZIP selected"; }
       if(bc.body_headshot_90.off_zip_base64){
         zipStore.bh90_off=bc.body_headshot_90.off_zip_base64;
         $("bh90OffZipInfo").textContent="Saved OFF ZIP ready in Firebase";
-      }else{
-        zipStore.bh90_off="";
-        $("bh90OffZipInfo").textContent="No OFF ZIP selected";
-      }
+      }else{ zipStore.bh90_off=""; $("bh90OffZipInfo").textContent="No OFF ZIP selected"; }
     }
     if(bc.white_hologram){
       if(bc.white_hologram.label) $("holoLabel").value=bc.white_hologram.label;
+      $("holoMode").value = bc.white_hologram.on_only ? "on_only" : "toggle";
       if(bc.white_hologram.folder) $("holoFolder").value=bc.white_hologram.folder;
       if(bc.white_hologram.fileName) $("holoFileName").value=bc.white_hologram.fileName;
       const steps=Array.isArray(bc.white_hologram.hologram_steps) ? bc.white_hologram.hologram_steps : null;
@@ -1184,12 +1211,17 @@ async function loadButtonConfigs(){
         if(pairs[1].edit) $("holoEdit2").value=pairs[1].edit;
       }
     }
+    syncFixedModeUi("hs80Mode","hs80OffSlot","hs80ZipGrid","hs80ModeTag","ON + OFF ZIP");
+    syncFixedModeUi("bh90Mode","bh90OffSlot","bh90ZipGrid","bh90ModeTag","ON + OFF ZIP");
+    syncFixedModeUi("holoMode",null,null,"holoModeTag","FIND → EDIT → FIND NEXT → EDIT");
+
     customButtons = {};
     const fixedIds = new Set(["drag_headshot_80","body_headshot_90","white_hologram","drag_headshot_70"]);
     for(const [cid, ccfg] of Object.entries(bc)){
       if(fixedIds.has(cid)) continue;
       if(!ccfg || typeof ccfg !== "object") continue;
       ccfg._live = true;
+      ccfg.on_only = Boolean(ccfg.on_only);
       if(!ccfg.zip_supported && Array.isArray(ccfg.pairs)){
         const p=ccfg.pairs;
         ccfg._f1=(p[0]&&p[0].search)||""; ccfg._e1=(p[0]&&p[0].edit)||"";
@@ -1199,9 +1231,7 @@ async function loadButtonConfigs(){
     }
     renderCustomBtnList();
     $("buttonSyncStatus").textContent="Synced from Firebase";
-  }catch(err){
-    console.error(err);
-  }
+  }catch(err){ console.error(err); }
 }
 
 async function generateAndSaveKey(){
@@ -1242,9 +1272,7 @@ $("copyGeneratedBtn").addEventListener("click",() => copyText($("generatedKeyOut
 $("unbindAllIdsBtn").addEventListener("click",async()=>{
   if(!confirm("Reset device binding and assign fresh IDs for ALL keys?")) return;
   try{
-    for(const k of Object.keys(keyCache)){
-      await unbindKeyDevice(k);
-    }
+    for(const k of Object.keys(keyCache)) await unbindKeyDevice(k);
     showToast("SUCCESS: ALL DEVICE IDs RESET");
     await syncAllCollections();
   }catch(e){console.error(e);showToast("RESET ALL FAILED");}
@@ -1274,12 +1302,8 @@ async function saveForceUpdate(enabled){
     await db("app_update","PUT",{force_update:enabled,apk_url:url,message,updated_at:now});
     await db("app_config","PUT",{
       ...existingCfg,
-      update_active:enabled,
-      update_removed:!enabled,
-      force_update:enabled,
-      apk_url:url,
-      update_message:message,
-      updated_at:now
+      update_active:enabled, update_removed:!enabled, force_update:enabled,
+      apk_url:url, update_message:message, updated_at:now
     });
     $("updateState").textContent=enabled?"SUCCESS: FORCE UPDATE ENABLED":"SUCCESS: FORCE UPDATE DISABLED";
     showToast(enabled?"SUCCESS: FORCE UPDATE ENABLED":"SUCCESS: FORCE UPDATE DISABLED");
@@ -1422,9 +1446,7 @@ async function deleteExpiredKey(key){
   }catch(error){
     console.error("Expired key deletion failed:",key,error);
     $("lastRefresh").textContent="Delete failed — check Firebase Rules";
-  }finally{
-    pendingDeletes.delete(key);
-  }
+  }finally{ pendingDeletes.delete(key); }
 }
 
 async function deleteExpiredRequest(reqId, reqObj){
@@ -1440,11 +1462,8 @@ async function deleteExpiredRequest(reqId, reqObj){
       await db(`keys/${encodeURIComponent(linkedKey)}`,"DELETE");
       renderKeys();
     }
-  }catch(error){
-    console.error("Expired request deletion failed:",reqId,error);
-  }finally{
-    pendingDeletes.delete(lockId);
-  }
+  }catch(error){ console.error("Expired request deletion failed:",reqId,error); }
+  finally{ pendingDeletes.delete(lockId); }
 }
 
 const keyActionLock = new Set();
@@ -1478,29 +1497,19 @@ async function keyAction(action,key){
       showToast(`✅ DEVICE RESET • ${newId}`);
     }else if(action==="activate"){
       showToast("⏳ Activating...");
-      await Promise.all([
-        db(`${path}/active`,"PUT",true),
-        db(`${path}/status`,"PUT","active")
-      ]);
+      await Promise.all([db(`${path}/active`,"PUT",true), db(`${path}/status`,"PUT","active")]);
       if(keyCache[key]){ keyCache[key].active=true; keyCache[key].status="active"; }
-      renderKeys();
-      showToast("✅ KEY ACTIVATED");
+      renderKeys(); showToast("✅ KEY ACTIVATED");
     }else if(action==="deactivate"){
       showToast("⏳ Deactivating...");
-      await Promise.all([
-        db(`${path}/active`,"PUT",false),
-        db(`${path}/status`,"PUT","disabled")
-      ]);
+      await Promise.all([db(`${path}/active`,"PUT",false), db(`${path}/status`,"PUT","disabled")]);
       if(keyCache[key]){ keyCache[key].active=false; keyCache[key].status="disabled"; }
-      renderKeys();
-      showToast("✅ KEY DEACTIVATED");
+      renderKeys(); showToast("✅ KEY DEACTIVATED");
     }else if(action==="remove"){
       if(!confirm(`Permanently remove key ${key}?`))return;
       showToast("⏳ Removing key...");
       await purgeKeyEverywhere(key);
-      renderKeys();
-      renderPaymentRequests();
-      showToast("✅ KEY REMOVED");
+      renderKeys(); renderPaymentRequests(); showToast("✅ KEY REMOVED");
     }
     syncAllCollections().catch(()=>{});
   }catch(error){console.error(error);showToast("❌ ACTION FAILED");}
@@ -1513,7 +1522,6 @@ $("keysList").addEventListener("click",e=>{
   keyAction(button.dataset.action,key);
 });
 
-// ==================== PAYMENT REQUESTS APPROVAL ====================
 function renderPaymentRequests(){
   if(!isAuthenticated()) return;
   const box=$("paymentRequestsList"), now=Date.now();
@@ -1524,14 +1532,12 @@ function renderPaymentRequests(){
     const linkedKeyInfo = linkedKey ? keyCache[linkedKey] : null;
     const keyMissingAfterApprove =
       Boolean(linkedKey) && (revokedSet.has(linkedKey) || !linkedKeyInfo || isKeyExpired(linkedKeyInfo, now));
-
     if(keyMissingAfterApprove || isRequestExpired(r, linkedKeyInfo, now)){
       deleteExpiredRequest(reqId, r);
       continue;
     }
     validEntries.push([reqId, r]);
   }
-
   const list=validEntries.sort((a,b)=>Number(b[1]?.created_at||0)-Number(a[1]?.created_at||0));
   if(!list.length){
     box.innerHTML='<div class="empty">Abhi tak koi active user payment request nahi hai.</div>';
@@ -1561,18 +1567,10 @@ function renderPaymentRequests(){
           <span><b>UPI NAME:</b> ${safeText(upiNameVal)}</span>
           <button type="button" class="detail-copy-btn" data-req-action="copyname" data-req-id="${safeText(encReqId)}">COPY NAME</button>
         </div>
-        <div class="detail-row">
-          <span><b>PLAN:</b> ${safeText(r?.plan_title||r?.duration_label||"VIP")}</span>
-        </div>
-        <div class="detail-row">
-          <span><b>DEVICE:</b> ${safeText(r?.device_id||"-")}</span>
-        </div>
-        <div class="detail-row">
-          <span><b>KEY:</b> ${isApproved ? safeText(r.key) : "WAITING FOR YOUR APPROVAL"}</span>
-        </div>
-        <div class="detail-row">
-          <span><b>PLAN EXPIRES:</b> ${expTime ? safeText(dateText(expTime)) : "ON APPROVAL"}</span>
-        </div>
+        <div class="detail-row"><span><b>PLAN:</b> ${safeText(r?.plan_title||r?.duration_label||"VIP")}</span></div>
+        <div class="detail-row"><span><b>DEVICE:</b> ${safeText(r?.device_id||"-")}</span></div>
+        <div class="detail-row"><span><b>KEY:</b> ${isApproved ? safeText(r.key) : "WAITING FOR YOUR APPROVAL"}</span></div>
+        <div class="detail-row"><span><b>PLAN EXPIRES:</b> ${expTime ? safeText(dateText(expTime)) : "ON APPROVAL"}</span></div>
       </div>
       <div class="meta">Submitted: ${safeText(dateText(r?.created_at))}</div>
       <div class="req-actions">
@@ -1593,31 +1591,20 @@ async function approvePaymentRequest(reqId){
   const days=Number(r.days)||0.5;
   const lbl=String(r.duration_label || (days===0.5 ? "12H" : `${days}D`)).trim();
   let key=randomKeyString(lbl)+"-"+Date.now().toString(36).slice(-4).toUpperCase();
-
-  const now=Date.now();
-  const expiry=now + (days * 86400000);
-  const assignedId=generateBindingId();
-
+  const now=Date.now(), expiry=now + (days * 86400000), assignedId=generateBindingId();
   const keyObj={
     key, active:true, status:"active", days, duration_label:lbl,
     bound_id:assignedId, bound_device:"", device_bound_at:0,
     utr:String(r.utr||""), payer_name:String(r.payer_name||r.upi_name||""),
     created_at:now, expiry
   };
-  const reqObj={
-    ...r,
-    status:"APPROVED", key, bound_id:assignedId, days, expiry, approved_at:now
-  };
-
+  const reqObj={ ...r, status:"APPROVED", key, bound_id:assignedId, days, expiry, approved_at:now };
   await Promise.all([
     db(`keys/${encodeURIComponent(key)}`,"PUT", keyObj),
     db(`payment_requests/${encodeURIComponent(reqId)}`,"PUT", reqObj)
   ]);
-
-  keyCache[key]=keyObj;
-  requestsCache[reqId]=reqObj;
-  renderPaymentRequests();
-  renderKeys();
+  keyCache[key]=keyObj; requestsCache[reqId]=reqObj;
+  renderPaymentRequests(); renderKeys();
   showToast("✅ APPROVED • KEY: "+key, 4500);
   syncAllCollections().catch(()=>{});
   return key;
@@ -1626,8 +1613,7 @@ async function approvePaymentRequest(reqId){
 $("paymentRequestsList").addEventListener("click",async e=>{
   const btn=e.target.closest("button[data-req-action]");
   if(!btn) return;
-  e.preventDefault();
-  e.stopPropagation();
+  e.preventDefault(); e.stopPropagation();
   if(btn.disabled) return;
   const act=btn.dataset.reqAction;
   const reqId=decodeURIComponent(btn.dataset.reqId||"");
@@ -1639,14 +1625,10 @@ $("paymentRequestsList").addEventListener("click",async e=>{
   if(act==="copykey"){ await copyText(String(reqObj.key||"").trim(),"✅ KEY COPIED"); return; }
 
   const lockKey = act+":"+reqId;
-  if(paymentActionLock.has(lockKey)){
-    showToast("⏳ Already processing...");
-    return;
-  }
+  if(paymentActionLock.has(lockKey)){ showToast("⏳ Already processing..."); return; }
   paymentActionLock.add(lockKey);
   const prevText = btn.textContent;
-  btn.disabled = true;
-  btn.style.pointerEvents = "none";
+  btn.disabled = true; btn.style.pointerEvents = "none";
   try{
     if(act==="approve"){
       const st = String(reqObj.status||"").toUpperCase();
@@ -1655,24 +1637,16 @@ $("paymentRequestsList").addEventListener("click",async e=>{
         btn.disabled=false; btn.style.pointerEvents=""; btn.textContent=prevText;
         return;
       }
-      btn.textContent="APPROVING...";
-      showToast("⏳ Approving...");
+      btn.textContent="APPROVING..."; showToast("⏳ Approving...");
       const key = await approvePaymentRequest(reqId);
       if(key) showToast("✅ SUCCESS · KEY: "+key, 4500);
     }else if(act==="delete"){
       const linkedKey=String(reqObj.key||"").trim();
-      const confirmMsg=linkedKey
-        ? `Reject & delete request + key (${linkedKey})?`
-        : "Delete this payment request?";
-      if(!confirm(confirmMsg)){
-        btn.disabled=false; btn.style.pointerEvents=""; btn.textContent=prevText;
-        return;
-      }
-      btn.textContent="DELETING...";
-      showToast("⏳ Deleting...");
+      const confirmMsg=linkedKey ? `Reject & delete request + key (${linkedKey})?` : "Delete this payment request?";
+      if(!confirm(confirmMsg)){ btn.disabled=false; btn.style.pointerEvents=""; btn.textContent=prevText; return; }
+      btn.textContent="DELETING..."; showToast("⏳ Deleting...");
       await purgeRequestEverywhere(reqId, reqObj);
-      renderPaymentRequests();
-      renderKeys();
+      renderPaymentRequests(); renderKeys();
       showToast(linkedKey ? "✅ REMOVED REQUEST + KEY" : "✅ REQUEST DELETED", 3500);
       syncAllCollections().catch(()=>{});
     }
@@ -1680,9 +1654,7 @@ $("paymentRequestsList").addEventListener("click",async e=>{
     console.error(err);
     showToast("❌ FAILED: "+(err && err.message ? err.message : "try again"), 4000);
     try{ btn.disabled=false; btn.style.pointerEvents=""; btn.textContent=prevText; }catch(_){}
-  }finally{
-    setTimeout(()=> paymentActionLock.delete(lockKey), 400);
-  }
+  }finally{ setTimeout(()=> paymentActionLock.delete(lockKey), 400); }
 });
 
 async function syncAllCollections(){
@@ -1690,11 +1662,8 @@ async function syncAllCollections(){
   isSyncing = true;
   try{
     const [revData, rawKeys, rawReqs] = await Promise.all([
-      db("revoked_keys"),
-      db("keys"),
-      db("payment_requests")
+      db("revoked_keys"), db("keys"), db("payment_requests")
     ]);
-
     const nextRevoked = new Set();
     if(revData && typeof revData === "object"){
       for(const [rk, val] of Object.entries(revData)){
@@ -1703,16 +1672,13 @@ async function syncAllCollections(){
     }
     revokedSet = nextRevoked;
 
-    const now = Date.now();
-    const keepKeys = {};
+    const now = Date.now(), keepKeys = {};
     if(rawKeys && typeof rawKeys === "object"){
       for(const [key, info] of Object.entries(rawKeys)){
         const normKey = String(key || "").trim().toUpperCase();
         if(revokedSet.has(normKey) || isInvalidOrOrphanKeyEntry(key, info) || isKeyExpired(info, now)){
           await deleteExpiredKey(key);
-        }else{
-          keepKeys[key] = info || {};
-        }
+        }else{ keepKeys[key] = info || {}; }
       }
     }
     keyCache = keepKeys;
@@ -1725,45 +1691,32 @@ async function syncAllCollections(){
         const linkedKeyInfo = linkedKey ? keepKeys[linkedKey] : null;
         const keyGoneOrExpired =
           Boolean(linkedKey) && (revokedSet.has(linkedKey) || !linkedKeyInfo || isKeyExpired(linkedKeyInfo, now));
-
         if(keyGoneOrExpired || isRequestExpired(r, linkedKeyInfo, now)){
           await deleteExpiredRequest(reqId, r);
-        }else{
-          keepReqs[reqId] = r;
-        }
+        }else{ keepReqs[reqId] = r; }
       }
     }
     requestsCache = keepReqs;
 
-    renderKeys();
-    renderPaymentRequests();
+    renderKeys(); renderPaymentRequests();
     $("lastRefresh").textContent = "Synced " + new Date().toLocaleTimeString();
   }catch(error){
     console.error(error);
     $("keysList").innerHTML='<div class="empty">Keys load nahi hui. Internet aur Firebase Database Rules check karein.</div>';
     $("paymentRequestsList").innerHTML='<div class="empty">Payment requests load nahi hui.</div>';
-  }finally{
-    isSyncing = false;
-  }
+  }finally{ isSyncing = false; }
 }
 
 async function startPanel(){
   if(!isAuthenticated()) return showLoginScreen("");
   await Promise.all([loadUpdateConfig(), loadButtonConfigs(), syncAllCollections()]);
-  clearInterval(refreshTimer);
-  clearInterval(clockTimer);
+  clearInterval(refreshTimer); clearInterval(clockTimer);
   refreshTimer=setInterval(syncAllCollections, 10000);
-  clockTimer=setInterval(()=>{
-    renderKeys();
-    renderPaymentRequests();
-  }, 1000);
+  clockTimer=setInterval(()=>{ renderKeys(); renderPaymentRequests(); }, 1000);
 }
 
-if(isAuthenticated()){
-  unlockRajPanel(true);
-}else{
-  showLoginScreen("");
-}
+if(isAuthenticated()){ unlockRajPanel(true); }
+else{ showLoginScreen(""); }
 </script>
 </body>
 </html>
