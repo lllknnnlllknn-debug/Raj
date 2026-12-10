@@ -209,6 +209,1740 @@ button,input,label{font:inherit}
 .zip-on-title{color:#34d399}
 .zip-off-title{color:#fbbf24}
 .zip-info{font-size:10px;color:#bae6fd;margin-top:7px;word-break:break-all;line-height:1.4}
+.zip-del-btn{margin-top:8px}
+.key-item{
+  background:linear-gradient(145deg,rgba(10,28,50,.95),rgba(8,20,42,.97));
+  border:1.5px solid rgba(34,211,238,.40);border-radius:16px;padding:14px;margin-top:12px;min-width:0
+}
+.key-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+.key-code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:14px;font-weight:900;letter-spacing:.6px;overflow-wrap:anywhere;line-height:1.5;color:#ffffff
+}
+.badge{flex:0 0 auto;padding:5px 9px;border-radius:8px;font-size:10px;font-weight:900;letter-spacing:.5px}
+.badge-on{color:#a7f3d0;background:#065f4655;border:1px solid #10b981}
+.badge-pending{color:#bae6fd;background:#0e749066;border:1px solid #22d3ee}
+.badge-off{color:#e0f2fe;background:#7f1d1d66;border:1px solid #f43f5e}
+.id-box{
+  background:#071018;border:1px solid rgba(34,211,238,.28);border-radius:12px;padding:10px 12px;
+  font-size:11px;color:#e0f2fe;font-weight:700;line-height:1.65;margin:8px 0;overflow-wrap:anywhere
+}
+.detail-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:5px 0;border-bottom:1px solid rgba(34,211,238,.14)
+}
+.detail-row:last-child{border-bottom:none}
+.detail-copy-btn{
+  flex:0 0 auto;padding:5px 9px;border-radius:8px;border:1px solid #67e8f9;
+  background:linear-gradient(90deg,#06b6d4,#7c3aed);color:#ffffff;
+  font-size:9.5px;font-weight:900;letter-spacing:.4px;cursor:pointer;text-transform:uppercase
+}
+.meta{font-size:11px;color:var(--muted);line-height:1.7;margin:4px 0 10px;overflow-wrap:anywhere}
+.timer{
+  background:#071018;border:1px solid rgba(34,211,238,.28);border-radius:12px;padding:10px 11px;
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 12px
+}
+.timer-label{display:block;color:#67e8f9;font-size:9px;letter-spacing:1px;font-weight:800;margin-bottom:4px}
+.timer-value{
+  display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color:#f0f9ff;font-size:12px;font-weight:900;line-height:1.5;overflow-wrap:anywhere
+}
+.timer .remaining .timer-value{color:#38bdf8}
+.key-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.key-actions .btn{min-height:40px;font-size:10px;padding:8px 6px}
+.req-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.empty,.loading{color:var(--muted);font-size:13px;padding:10px 2px}
+.statusline{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:10px;margin-top:12px;font-weight:700}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22d3ee;margin-right:6px;box-shadow:0 0 8px #22d3ee}
+.notice{font-size:11px;line-height:1.55;color:#bae6fd;margin-top:8px}
+@media(min-width:560px){
+  body{padding:22px 18px 42px}.card{padding:21px;margin-bottom:18px}
+  .key-actions{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .menu-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  .days{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:460px){
+  .zip-grid{grid-template-columns:1fr}
+  .vip-row{grid-template-columns:1fr}
+}
+.toast{
+  position:fixed;left:50%;top:18px;bottom:auto;transform:translateX(-50%);
+  z-index:9999;max-width:calc(100vw - 24px);padding:14px 22px;border-radius:16px;
+  background:linear-gradient(90deg,#06b6d4,#0891b2,#7c3aed);color:#ffffff;
+  border:2px solid #67e8f9;font-size:13px;font-weight:900;text-align:center;
+  box-shadow:0 12px 32px rgba(6,182,212,.55);display:none;
+  letter-spacing:.3px;line-height:1.35
+}
+</style>
+</head>
+<body>
+<main class="container">
+  <!-- DREAM GAMERZ VIP LOGIN GATE -->
+  <div class="vip-gate-wrap" id="loginGate">
+    <section class="vip-card" aria-label="DREAM GAMERZ VIP Gate">
+      <span class="vip-pill">DREAM GAMERZ • VIP GATE</span>
+      <h1 class="vip-title">DREAM GAMERZ</h1>
+      <p class="vip-sub">ENTER ACCESS PASSWORD TO UNLOCK ADMIN</p>
+
+      <form id="loginForm" autocomplete="off">
+        <label class="vip-label" for="passportInput">ADMIN PASSWORD</label>
+        <input class="vip-input" type="password" id="passportInput" placeholder="Enter password" required>
+
+        <div class="vip-row">
+          <button type="submit" class="vip-unlock-btn" id="unlockBtn">UNLOCK PANEL</button>
+          <button type="button" class="vip-show-btn" id="togglePassBtn">SHOW</button>
+        </div>
+        <div class="vip-error" id="authError"></div>
+      </form>
+    </section>
+  </div>
+
+  <!-- MAIN ADMIN PANEL (HIDDEN UNTIL PASSPORT VERIFIED) -->
+  <div id="adminShell" style="display:none">
+    <section class="card header">
+      <div class="brand">
+        <img id="adminLogo" class="logo" src="./raj_app_icon.png" alt="Logo" onerror="this.style.display='none'">
+        <div>
+          <div class="title">DREAM GAMERZ 3D RUBY ADMIN</div>
+          <div class="sub">REALTIME FIREBASE SYNC • UPI APPROVAL &amp; KEY VAULT</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="badge badge-on">LIVE SYNC</span>
+        <button type="button" class="btn btn-red btn-sm" id="lockBtn">LOCK</button>
+      </div>
+    </section>
+
+    <nav class="menu-tabs" id="menuTabs" aria-label="Admin Menus">
+      <button type="button" class="menu-tab active" data-menu="menu1">
+        MENU 1
+        <span class="tab-sub">FILE &amp; ZIP</span>
+      </button>
+      <button type="button" class="menu-tab" data-menu="menu2">
+        MENU 2
+        <span class="tab-sub">KEYS &amp; ID</span>
+      </button>
+      <button type="button" class="menu-tab" data-menu="menu4">
+        PAYMENTS
+        <span class="tab-sub">UTR APPROVAL</span>
+      </button>
+      <button type="button" class="menu-tab" data-menu="menu3">
+        MENU 3
+        <span class="tab-sub">APK UPDATE</span>
+      </button>
+    </nav>
+
+    <div class="menu-panel active" id="menu1">
+      <section class="card">
+        <h2 class="section-title">Menu 1 — File Update System (ON ZIP / OFF ZIP / HEX HOLOGRAM)</h2>
+        <p class="notice" style="margin-top:0;margin-bottom:12px">
+          Fixed buttons: <b>DRAG HEADSHOT 80%</b>, <b>BODY HEADSHOT 90</b>, <b>WHITE HOLOGRAM</b>. Kisi bhi uploaded ZIP ko hatane ke liye <b>DELETE ZIP</b> dabao, phir neeche <b>PUSH LIVE</b> dabao.
+        </p>
+
+        <button type="button" class="btn btn-green btn-full" id="addNewButtonBtn" style="margin-bottom:12px;font-size:15px">＋ ADD NEW BUTTON</button>
+        <div id="customCards"></div>
+
+        <div class="mod-box">
+          <div class="mod-head">
+            <span class="mod-name">DRAG HEADSHOT 80%</span>
+            <span class="mod-tag">ON + OFF ZIP</span>
+          </div>
+          <div class="field-gap">
+            <label class="field-label" for="hs80Label">Button Name</label>
+            <input class="field" type="text" id="hs80Label" value="DRAG HEADSHOT 80%">
+          </div>
+          <div class="field-gap">
+            <label class="field-label" for="hs80Folder">Paste Location (Folder Path)</label>
+            <input class="field" type="text" id="hs80Folder" value="/data/user/0/com.dts.freefiremax/files/contentcache/Compulsory/android/gameassetbundles/avatar">
+          </div>
+          <div class="field-gap">
+            <label class="field-label" for="hs80FileName">Paste File Name</label>
+            <input class="field" type="text" id="hs80FileName" value="assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D">
+          </div>
+          <div class="zip-grid">
+            <div class="zip-slot">
+              <span class="zip-slot-title zip-on-title">ON ZIP (BUTTON ON PAR PASTE)</span>
+              <label class="btn btn-green btn-full" for="hs80OnZipFile">UPLOAD ON ZIP (GALLERY)</label>
+              <input type="file" id="hs80OnZipFile" accept=".zip,application/zip,application/x-zip-compressed,*/*" style="display:none">
+              <div class="zip-info" id="hs80OnZipInfo">No ON ZIP selected</div>
+              <button type="button" class="btn btn-red btn-sm btn-full zip-del-btn" data-clear-zip="hs80_on">🗑 DELETE ON ZIP</button>
+            </div>
+            <div class="zip-slot">
+              <span class="zip-slot-title zip-off-title">OFF ZIP (BUTTON OFF PAR PASTE)</span>
+              <label class="btn btn-amber btn-full" for="hs80OffZipFile">UPLOAD OFF ZIP (GALLERY)</label>
+              <input type="file" id="hs80OffZipFile" accept=".zip,application/zip,application/x-zip-compressed,*/*" style="display:none">
+              <div class="zip-info" id="hs80OffZipInfo">No OFF ZIP selected</div>
+              <button type="button" class="btn btn-red btn-sm btn-full zip-del-btn" data-clear-zip="hs80_off">🗑 DELETE OFF ZIP</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mod-box">
+          <div class="mod-head">
+            <span class="mod-name">BODY HEADSHOT 90</span>
+            <span class="mod-tag">ON + OFF ZIP</span>
+          </div>
+          <div class="field-gap">
+            <label class="field-label" for="bh90Label">Button Name</label>
+            <input class="field" type="text" id="bh90Label" value="BODY HEADSHOT 90">
+          </div>
+          <div class="field-gap">
+            <label class="field-label" for="bh90Folder">Paste Location (Folder Path)</label>
+            <input class="field" type="text" id="bh90Folder" value="/data/user/0/com.dts.freefiremax/files/contentcache/Compulsory/android/gameassetbundles/avatar">
+          </div>
+          <div class="field-gap">
+            <label class="field-label" for="bh90FileName">Paste File Name</label>
+            <input class="field" type="text" id="bh90FileName" value="assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D">
+          </div>
+          <div class="zip-grid">
+            <div class="zip-slot">
+              <span class="zip-slot-title zip-on-title">ON ZIP (BUTTON ON PAR PASTE)</span>
+              <label class="btn btn-green btn-full" for="bh90OnZipFile">UPLOAD ON ZIP (GALLERY)</label>
+              <input type="file" id="bh90OnZipFile" accept=".zip,application/zip,application/x-zip-compressed,*/*" style="display:none">
+              <div class="zip-info" id="bh90OnZipInfo">No ON ZIP selected</div>
+              <button type="button" class="btn btn-red btn-sm btn-full zip-del-btn" data-clear-zip="bh90_on">🗑 DELETE ON ZIP</button>
+            </div>
+            <div class="zip-slot">
+              <span class="zip-slot-title zip-off-title">OFF ZIP (BUTTON OFF PAR PASTE)</span>
+              <label class="btn btn-amber btn-full" for="bh90OffZipFile">UPLOAD OFF ZIP (GALLERY)</label>
+              <input type="file" id="bh90OffZipFile" accept=".zip,application/zip,application/x-zip-compressed,*/*" style="display:none">
+              <div class="zip-info" id="bh90OffZipInfo">No OFF ZIP selected</div>
+              <button type="button" class="btn btn-red btn-sm btn-full zip-del-btn" data-clear-zip="bh90_off">🗑 DELETE OFF ZIP</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mod-box">
+          <div class="mod-head">
+            <span class="mod-name">WHITE HOLOGRAM (2-STEP HEX EDITOR)</span>
+            <span class="mod-tag">FIND &rarr; EDIT &rarr; FIND NEXT &rarr; EDIT</span>
+          </div>
+          <div class="field-gap">
+            <label class="field-label" for="holoLabel">Button Name</label>
+            <input class="field" type="text" id="holoLabel" value="WHITE HOLOGRAM">
+          </div>
+          <div class="field-gap">
+            <label class="field-label" for="holoFolder">Paste Location (Folder Path)</label>
+            <input class="field" type="text" id="holoFolder" value="/data/user/0/com.dts.freefiremax/files">
+          </div>
+          <div class="field-gap">
+            <label class="field-label" for="holoFileName">Paste File Name</label>
+            <input class="field" type="text" id="holoFileName" value="split_asset_pack_install_time.apk.pdcache">
+          </div>
+
+          <div class="step-box">
+            <span class="step-title">STEP 1: FIND &rarr; EDIT</span>
+            <div class="grid two-col" style="margin-bottom:0">
+              <div>
+                <label class="field-label" for="holoFind1">1. Find</label>
+                <input class="field" type="text" id="holoFind1" value="b1fe63da2accef64a82dde86162deb99">
+              </div>
+              <div>
+                <label class="field-label" for="holoEdit1">2. Edit</label>
+                <input class="field" type="text" id="holoEdit1" value="216a7113b7f1bc74eb2289d47f2a406d">
+              </div>
+            </div>
+          </div>
+
+          <div class="step-box" style="margin-bottom:0">
+            <span class="step-title">STEP 2: FIND NEXT &rarr; EDIT</span>
+            <div class="grid two-col" style="margin-bottom:0">
+              <div>
+                <label class="field-label" for="holoFind2">3. Find Next</label>
+                <input class="field" type="text" id="holoFind2" value="216a7113b7f1bc74eb2289d47f2a406d">
+              </div>
+              <div>
+                <label class="field-label" for="holoEdit2">4. Edit</label>
+                <input class="field" type="text" id="holoEdit2" value="b1fe63da2accef64a82dde86162deb99">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-cyan btn-full" id="saveButtonConfigsBtn">🚀 PUSH LIVE — ALL BUTTONS UPDATE</button>
+        <div class="statusline"><span id="buttonSyncStatus">Ready for live sync</span><span>REALTIME DB</span></div>
+      </section>
+    </div>
+
+    <div class="menu-panel" id="menu2">
+      <section class="card">
+        <h2 class="section-title">Menu 2 — Key Generator &amp; Device ID Manager</h2>
+        <div class="grid days" id="daysGroup">
+          <button class="btn btn-dark selected" data-days="0.5" data-label="12H">12 HOURS</button>
+          <button class="btn btn-dark" data-days="3" data-label="3D">3 DAYS</button>
+          <button class="btn btn-dark" data-days="7" data-label="7D">7 DAYS</button>
+          <button class="btn btn-dark" data-days="15" data-label="15D">15 DAYS</button>
+          <button class="btn btn-dark" data-days="30" data-label="30D">30 DAYS</button>
+        </div>
+        <button class="btn btn-green btn-full" id="generateBtn">GENERATE KEY</button>
+        <div class="generated">
+          <input class="field" id="generatedKeyOutput" readonly placeholder="Generated key yahan aayegi">
+          <button class="btn btn-blue" id="copyGeneratedBtn">COPY</button>
+        </div>
+
+        <div class="grid two-col" style="margin-top:14px;margin-bottom:0">
+          <button class="btn btn-amber" id="unbindAllIdsBtn">RESET / NEW ID ALL</button>
+          <button class="btn btn-red" id="deleteAllKeysBtn">DELETE ALL KEYS</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Active Keys &amp; Bound Device IDs</h2>
+        <div id="keysList" class="loading">Loading keys...</div>
+        <div class="statusline"><span><i class="dot"></i>LIVE EXPIRY &amp; ID SYNC</span><span id="lastRefresh">Waiting for sync</span></div>
+        <p class="notice">Jab kisi 1 device mein login hota hai, uski ID yahan show hoti hai. Dusra device usi key se login karega to block hoga.</p>
+      </section>
+    </div>
+
+    <div class="menu-panel" id="menu4">
+      <section class="card">
+        <h2 class="section-title">User Payment Requests (UTR &amp; UPI Name Approval)</h2>
+        <p class="notice" style="margin-top:0;margin-bottom:10px">
+          User ka <b>UTR</b> aur <b>UPI Name</b> yahan dikhta hai—dono ko alag se copy kar sakte hain. Plan expire hone ya <b>DELETE / REJECT</b> dabane par request aur key dono jagah se automatically remove ho jayenge.
+        </p>
+        <div id="paymentRequestsList" class="loading">Loading payment requests...</div>
+      </section>
+    </div>
+
+    <div class="menu-panel" id="menu3">
+      <section class="card">
+        <h2 class="section-title">Menu 3 — APK Force Update</h2>
+        <div class="field-gap"><input class="field" type="url" id="updateUrlInput" placeholder="New APK Download Link (https://...)"></div>
+        <div class="field-gap"><input class="field" type="text" id="updateMsgInput" placeholder="Update message"></div>
+        <div class="grid two-col" style="margin-bottom:0">
+          <button class="btn btn-green" id="enableUpdateBtn">ENABLE UPDATE</button>
+          <button class="btn btn-red" id="disableUpdateBtn">DISABLE UPDATE</button>
+        </div>
+        <div class="statusline"><span id="updateState">Update setting loading...</span><span>LIVE CONFIG</span></div>
+      </section>
+    </div>
+  </div>
+</main>
+<div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const DB_URL = "https://dg-loader-default-rtdb.firebaseio.com";
+const ADMIN_PASSPORT = "Dream";
+const SERVER_GATE_NODE = "admin_security/server_gate";
+const SESSION_AUTH_KEY = `dream_gamerz_passport_ok_${btoa(DB_URL).replace(/[^A-Za-z0-9]/g, "")}`;
+
+const KEY_FIELD_NAMES = new Set([
+  "bound_id",
+  "bound_device",
+  "device_bound_at",
+  "active",
+  "status",
+  "days",
+  "duration_label",
+  "created_at",
+  "expiry",
+  "utr",
+  "payer_name",
+  "key"
+]);
+
+let selectedDays = 0.5;
+let selectedLabel = "12H";
+let refreshTimer = null;
+let clockTimer = null;
+let toastTimer = null;
+let isSyncing = false;
+let keyCache = {};
+let requestsCache = {};
+let revokedSet = new Set();
+const pendingDeletes = new Set();
+
+const zipStore = {
+  hs80_on: "",
+  hs80_off: "",
+  bh90_on: "",
+  bh90_off: "",
+  clear_hs80_on: false,
+  clear_hs80_off: false,
+  clear_bh90_on: false,
+  clear_bh90_off: false
+};
+let customButtons = {};
+
+const $ = id => document.getElementById(id);
+
+function showToast(message, ms=3500){
+  const box=$("toastBox");
+  if(!box) { try{ alert(message); }catch(_){} return; }
+  clearTimeout(toastTimer);
+  box.textContent=String(message||"");
+  box.style.display="block";
+  box.style.opacity="0";
+  box.style.transform="translateX(-50%) translateY(12px)";
+  void box.offsetWidth;
+  box.style.opacity="1";
+  box.style.transform="translateX(-50%) translateY(0)";
+  toastTimer=setTimeout(()=>{
+    box.style.opacity="0";
+    box.style.transform="translateX(-50%) translateY(10px)";
+    setTimeout(()=>{ box.style.display="none"; }, 160);
+  }, ms);
+}
+
+// ==================== SERVER-WIDE DREAM GAMERZ PASSPORT GATE ====================
+function isAuthenticated(){
+  return sessionStorage.getItem(SESSION_AUTH_KEY) === "1";
+}
+
+function showLoginScreen(errMsg=""){
+  clearInterval(refreshTimer);
+  clearInterval(clockTimer);
+  refreshTimer = null;
+  clockTimer = null;
+  $("adminShell").style.display = "none";
+  $("loginGate").style.display = "flex";
+  $("passportInput").type = "password";
+  $("togglePassBtn").textContent = "SHOW";
+  $("authError").textContent = errMsg;
+}
+
+async function ensureServerGateRecord(){
+  try{
+    const existing = await db(SERVER_GATE_NODE);
+    if(!existing || typeof existing !== "object"){
+      await db(SERVER_GATE_NODE, "PUT", {
+        gate_enabled: true,
+        admin_brand: "DREAM GAMERZ",
+        updated_at: Date.now()
+      });
+    }
+  }catch(_){}
+}
+
+async function unlockRajPanel(fromSavedSession=false){
+  if(!fromSavedSession){
+    await ensureServerGateRecord();
+  }
+  sessionStorage.setItem(SESSION_AUTH_KEY, "1");
+  $("passportInput").value = "";
+  $("passportInput").type = "password";
+  $("togglePassBtn").textContent = "SHOW";
+  $("authError").textContent = "";
+  $("loginGate").style.display = "none";
+  $("adminShell").style.display = "block";
+  await startPanel();
+}
+
+function lockRajPanel(){
+  sessionStorage.removeItem(SESSION_AUTH_KEY);
+  $("passportInput").value = "";
+  showLoginScreen("");
+  showToast("PANEL LOCKED");
+}
+
+$("togglePassBtn").addEventListener("click",()=>{
+  const inp = $("passportInput");
+  const isPwd = inp.type === "password";
+  inp.type = isPwd ? "text" : "password";
+  $("togglePassBtn").textContent = isPwd ? "HIDE" : "SHOW";
+});
+
+$("loginForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const entered = String($("passportInput").value || "").trim();
+  const errEl = $("authError");
+  const btn = $("unlockBtn");
+  if(entered === ADMIN_PASSPORT){
+    btn.disabled = true;
+    btn.textContent = "VERIFYING...";
+    try{
+      await unlockRajPanel(false);
+      showToast("DREAM GAMERZ UNLOCKED");
+    }finally{
+      btn.disabled = false;
+      btn.textContent = "UNLOCK PANEL";
+    }
+  }else{
+    errEl.textContent = "Invalid password! Sirf DREAM GAMERZ admin login kar sakta hai.";
+  }
+});
+
+$("lockBtn").addEventListener("click", lockRajPanel);
+
+// ==================== PANEL NAVIGATION & LOGIC ====================
+function switchMenu(menuId){
+  if(!isAuthenticated()) return showLoginScreen("Please login with Dream first.");
+  document.querySelectorAll("#menuTabs .menu-tab").forEach(tab=>{
+    tab.classList.toggle("active", tab.dataset.menu === menuId);
+  });
+  document.querySelectorAll(".menu-panel").forEach(panel=>{
+    panel.classList.toggle("active", panel.id === menuId);
+  });
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+$("menuTabs").addEventListener("click", e=>{
+  const tab = e.target.closest("button[data-menu]");
+  if(!tab) return;
+  switchMenu(tab.dataset.menu);
+});
+
+function safeText(value){
+  return String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function selectGroup(group,attribute,value){
+  document.querySelectorAll(`#${group} button`).forEach(button=>{
+    button.classList.toggle("selected",Number(button.dataset[attribute])===value);
+  });
+}
+$("daysGroup").addEventListener("click",e=>{
+  const button=e.target.closest("button[data-days]"); if(!button)return;
+  selectedDays=Number(button.dataset.days);
+  selectedLabel=String(button.dataset.label || (selectedDays===0.5 ? "12H" : `${selectedDays}D`));
+  selectGroup("daysGroup","days",selectedDays);
+});
+
+function fileToBase64(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>{
+      const res=String(reader.result||"");
+      const idx=res.indexOf(",");
+      resolve(idx>=0?res.slice(idx+1):res);
+    };
+    reader.onerror=reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function bindZipUploader(inputId, infoId, storeKey, clearFlagKey, tagLabel){
+  $(inputId).addEventListener("change",async e=>{
+    const file=e.target.files && e.target.files[0];
+    if(!file) return;
+    try{
+      const b64=await fileToBase64(file);
+      zipStore[storeKey]=b64;
+      zipStore[clearFlagKey]=false;
+      $(infoId).textContent=`${tagLabel}: ${file.name} (${Math.max(1,Math.round(file.size/1024))} KB)`;
+      showToast(`SUCCESS: ${tagLabel} LOADED`);
+    }catch(err){
+      console.error(err);
+      showToast("ZIP FILE READ FAILED");
+    }
+  });
+}
+bindZipUploader("hs80OnZipFile","hs80OnZipInfo","hs80_on","clear_hs80_on","ON ZIP");
+bindZipUploader("hs80OffZipFile","hs80OffZipInfo","hs80_off","clear_hs80_off","OFF ZIP");
+bindZipUploader("bh90OnZipFile","bh90OnZipInfo","bh90_on","clear_bh90_on","ON ZIP");
+bindZipUploader("bh90OffZipFile","bh90OffZipInfo","bh90_off","clear_bh90_off","OFF ZIP");
+
+const FIXED_ZIP_MAP = {
+  hs80_on:  { storeKey: "hs80_on",  clearKey: "clear_hs80_on",  inputId: "hs80OnZipFile",  infoId: "hs80OnZipInfo",  emptyText: "No ON ZIP selected",  label: "ON ZIP" },
+  hs80_off: { storeKey: "hs80_off", clearKey: "clear_hs80_off", inputId: "hs80OffZipFile", infoId: "hs80OffZipInfo", emptyText: "No OFF ZIP selected", label: "OFF ZIP" },
+  bh90_on:  { storeKey: "bh90_on",  clearKey: "clear_bh90_on",  inputId: "bh90OnZipFile",  infoId: "bh90OnZipInfo",  emptyText: "No ON ZIP selected",  label: "ON ZIP" },
+  bh90_off: { storeKey: "bh90_off", clearKey: "clear_bh90_off", inputId: "bh90OffZipFile", infoId: "bh90OffZipInfo", emptyText: "No OFF ZIP selected", label: "OFF ZIP" }
+};
+
+document.querySelectorAll("button[data-clear-zip]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const key = btn.getAttribute("data-clear-zip");
+    const cfg = FIXED_ZIP_MAP[key];
+    if(!cfg) return;
+    zipStore[cfg.storeKey] = "";
+    zipStore[cfg.clearKey] = true;
+    const inp = $(cfg.inputId);
+    if(inp) inp.value = "";
+    const info = $(cfg.infoId);
+    if(info) info.textContent = cfg.emptyText;
+    showToast(`${cfg.label} HATA DIYA — PUSH LIVE DABAYEIN`);
+  });
+});
+
+const DEF_ZIP_FOLDER="/data/user/0/com.dts.freefiremax/files/contentcache/Compulsory/android/gameassetbundles/avatar";
+const DEF_ZIP_FILE="assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D";
+const DEF_HEX_FOLDER="/data/user/0/com.dts.freefiremax/files";
+const DEF_HEX_FILE="split_asset_pack_install_time.apk.pdcache";
+
+function customCardHTML(id,cfg){
+  const isZip=cfg.zip_supported!==false;
+  const sel=(v)=>(v===(isZip?"zip":"hex")?"selected":"");
+  const v=(x)=>safeText(x||"");
+  return `<div class="mod-box" data-card="${id}" style="border-color:rgba(52,211,153,.55);box-shadow:0 0 18px rgba(52,211,153,.15)">
+    <div class="mod-head">
+      <span class="mod-name">${v(cfg.label)||"NEW BUTTON"}</span>
+      <span class="mod-tag">${cfg._live?"● LIVE":"NEW — PUSH LIVE"}</span>
+    </div>
+    <div class="field-gap">
+      <label class="field-label">Button Name</label>
+      <input class="field" type="text" data-cid="${id}" data-f="label" value="${v(cfg.label)}" placeholder="e.g. MAGIC BULLET">
+    </div>
+    <div class="field-gap">
+      <label class="field-label">Button Type</label>
+      <select class="field" data-cid="${id}" data-f="type" style="appearance:auto;-webkit-appearance:menulist">
+        <option value="zip" ${sel("zip")}>NORMAL BUTTON — ON/OFF ZIP</option>
+        <option value="hex" ${sel("hex")}>HOLOGRAM / HEX BUTTON — Find → Edit</option>
+      </select>
+    </div>
+    <div class="field-gap">
+      <label class="field-label">Paste Location (Folder Path)</label>
+      <input class="field" type="text" data-cid="${id}" data-f="folder" value="${v(cfg.folder)}">
+    </div>
+    <div class="field-gap">
+      <label class="field-label">Paste File Name</label>
+      <input class="field" type="text" data-cid="${id}" data-f="fileName" value="${v(cfg.fileName)}">
+    </div>
+    ${isZip?`
+    <div class="zip-grid">
+      <div class="zip-slot">
+        <span class="zip-slot-title zip-on-title">ON ZIP (BUTTON ON PAR PASTE)</span>
+        <label class="btn btn-green btn-full" for="cz_on_${id}">UPLOAD ON ZIP (GALLERY)</label>
+        <input type="file" id="cz_on_${id}" data-cid="${id}" data-zip="on_zip_base64" accept=".zip,application/zip,application/x-zip-compressed,*/*" style="display:none">
+        <div class="zip-info" id="cz_on_info_${id}">${cfg.on_zip_base64?(cfg._onName||"ON ZIP ready ✓"):"No ON ZIP selected"}</div>
+        <button type="button" class="btn btn-red btn-sm btn-full zip-del-btn" data-clear-custom-zip="${id}" data-zip-key="on_zip_base64">🗑 DELETE ON ZIP</button>
+      </div>
+      <div class="zip-slot">
+        <span class="zip-slot-title zip-off-title">OFF ZIP (BUTTON OFF PAR PASTE)</span>
+        <label class="btn btn-amber btn-full" for="cz_off_${id}">UPLOAD OFF ZIP (GALLERY)</label>
+        <input type="file" id="cz_off_${id}" data-cid="${id}" data-zip="off_zip_base64" accept=".zip,application/zip,application/x-zip-compressed,*/*" style="display:none">
+        <div class="zip-info" id="cz_off_info_${id}">${cfg.off_zip_base64?(cfg._offName||"OFF ZIP ready ✓"):"No OFF ZIP selected"}</div>
+        <button type="button" class="btn btn-red btn-sm btn-full zip-del-btn" data-clear-custom-zip="${id}" data-zip-key="off_zip_base64">🗑 DELETE OFF ZIP</button>
+      </div>
+    </div>`:`
+    <div class="step-box">
+      <span class="step-title">HEX PAIR 1</span>
+      <div class="grid two-col" style="margin-bottom:0">
+        <div><label class="field-label">Find</label><input class="field" type="text" data-cid="${id}" data-f="_f1" value="${v(cfg._f1)}"></div>
+        <div><label class="field-label">Edit</label><input class="field" type="text" data-cid="${id}" data-f="_e1" value="${v(cfg._e1)}"></div>
+      </div>
+    </div>
+    <div class="step-box" style="margin-bottom:0">
+      <span class="step-title">HEX PAIR 2 (optional)</span>
+      <div class="grid two-col" style="margin-bottom:0">
+        <div><label class="field-label">Find</label><input class="field" type="text" data-cid="${id}" data-f="_f2" value="${v(cfg._f2)}"></div>
+        <div><label class="field-label">Edit</label><input class="field" type="text" data-cid="${id}" data-f="_e2" value="${v(cfg._e2)}"></div>
+      </div>
+    </div>`}
+    <button type="button" class="btn btn-red btn-full" data-rm-custom="${id}" style="margin-top:12px">🗑 DELETE THIS BUTTON</button>
+  </div>`;
+}
+
+function renderCustomBtnList(){
+  const box=$("customCards");
+  if(!box) return;
+  const ids=Object.keys(customButtons).reverse();
+  box.innerHTML=ids.map(id=>customCardHTML(id,customButtons[id])).join("");
+}
+
+$("addNewButtonBtn").addEventListener("click",()=>{
+  const id="custom_"+Date.now().toString(36);
+  customButtons[id]={label:"",folder:DEF_ZIP_FOLDER,fileName:DEF_ZIP_FILE,zip_supported:true,custom:true,on_zip_base64:"",off_zip_base64:"",_live:false};
+  renderCustomBtnList();
+  window.scrollTo({top:0,behavior:"smooth"});
+  const first=document.querySelector('#customCards [data-f="label"]');
+  if(first) setTimeout(()=>{ try{first.focus({preventScroll:true});}catch(_){} },350);
+  showToast("Naya button add hua — details bharo, phir PUSH LIVE",2500);
+});
+
+$("customCards").addEventListener("input",e=>{
+  const el=e.target; const id=el.getAttribute("data-cid"); const f=el.getAttribute("data-f");
+  if(!id||!f||!customButtons[id]||f==="type") return;
+  customButtons[id][f]=el.value;
+  if(f==="label"){
+    const nm=el.closest(".mod-box").querySelector(".mod-name");
+    if(nm) nm.textContent=el.value||"NEW BUTTON";
+  }
+});
+
+$("customCards").addEventListener("change",async e=>{
+  const el=e.target; const id=el.getAttribute("data-cid");
+  if(!id||!customButtons[id]) return;
+  if(el.getAttribute("data-f")==="type"){
+    const cfg=customButtons[id];
+    const zip=el.value==="zip";
+    cfg.zip_supported=zip;
+    if(zip){ cfg.folder=DEF_ZIP_FOLDER; cfg.fileName=DEF_ZIP_FILE; delete cfg.pairs; }
+    else{ cfg.folder=DEF_HEX_FOLDER; cfg.fileName=DEF_HEX_FILE; }
+    renderCustomBtnList();
+    return;
+  }
+  const zipKey=el.getAttribute("data-zip");
+  if(zipKey && el.files && el.files[0]){
+    const file=el.files[0];
+    try{
+      customButtons[id][zipKey]=await fileToBase64(file);
+      const isOn=zipKey==="on_zip_base64";
+      if(isOn) customButtons[id]._clearOn = false;
+      else customButtons[id]._clearOff = false;
+      customButtons[id][isOn?"_onName":"_offName"]=`${isOn?"ON":"OFF"} ZIP: ${file.name} (${Math.max(1,Math.round(file.size/1024))} KB)`;
+      const info=$((isOn?"cz_on_info_":"cz_off_info_")+id);
+      if(info) info.textContent=customButtons[id][isOn?"_onName":"_offName"];
+      showToast(`SUCCESS: ${isOn?"ON":"OFF"} ZIP LOADED`);
+    }catch(err){ console.error(err); showToast("ZIP FILE READ FAILED"); }
+  }
+});
+
+$("customCards").addEventListener("click",async e=>{
+  const clearBtn = e.target.closest("button[data-clear-custom-zip]");
+  if(clearBtn){
+    const cid = clearBtn.getAttribute("data-clear-custom-zip");
+    const zKey = clearBtn.getAttribute("data-zip-key");
+    if(cid && zKey && customButtons[cid]){
+      const isOn = zKey === "on_zip_base64";
+      customButtons[cid][zKey] = "";
+      if(isOn){
+        customButtons[cid]._onName = "";
+        customButtons[cid]._clearOn = true;
+      }else{
+        customButtons[cid]._offName = "";
+        customButtons[cid]._clearOff = true;
+      }
+      const fileInp = $((isOn ? "cz_on_" : "cz_off_") + cid);
+      if(fileInp) fileInp.value = "";
+      const infoEl = $((isOn ? "cz_on_info_" : "cz_off_info_") + cid);
+      if(infoEl) infoEl.textContent = isOn ? "No ON ZIP selected" : "No OFF ZIP selected";
+      showToast((isOn ? "ON ZIP" : "OFF ZIP") + " HATA DIYA — PUSH LIVE DABAYEIN");
+    }
+    return;
+  }
+
+  const b=e.target.closest("button[data-rm-custom]");
+  if(!b) return;
+  const rid=b.getAttribute("data-rm-custom");
+  const c=customButtons[rid]; if(!c) return;
+  if(!confirm("Delete button \""+(c.label||"NEW BUTTON")+"\"?")) return;
+  const wasLive=!!c._live;
+  delete customButtons[rid];
+  renderCustomBtnList();
+  if(!wasLive){ showToast("Button hata diya"); return; }
+  showToast("⏳ Deleting from server...");
+  try{ await publishAllButtonConfigs(); showToast("✅ BUTTON DELETED FROM SERVER"); }
+  catch(err){ console.error(err); showToast("❌ Delete publish failed"); }
+});
+
+function buildCustomConfigs(){
+  const out={};
+  for(const [id,c] of Object.entries(customButtons)){
+    const label=String(c.label||"").trim();
+    if(!label) return {error:"❌ BUTTON NAME DAALO",id};
+    const zip=c.zip_supported!==false;
+    const cfg={
+      label,
+      folder:String(c.folder||"").trim()||(zip?DEF_ZIP_FOLDER:DEF_HEX_FOLDER),
+      fileName:String(c.fileName||"").trim()||"file.bin",
+      zip_supported:zip,
+      custom:true
+    };
+    if(zip){
+      if(!c.on_zip_base64) return {error:"❌ \""+label+"\": PEHLE ON ZIP UPLOAD KARO",id};
+      cfg.on_zip_base64=c.on_zip_base64;
+      cfg.off_zip_base64=c.off_zip_base64||"";
+    }else{
+      const f1=String(c._f1||"").trim(),e1=String(c._e1||"").trim(),f2=String(c._f2||"").trim(),e2=String(c._e2||"").trim();
+      if(!f1||!e1) return {error:"❌ \""+label+"\": HEX FIND + EDIT DAALO",id};
+      cfg.pairs=[{search:f1,edit:e1,offset:-1}];
+      if(f2&&e2) cfg.pairs.push({search:f2,edit:e2,offset:-1});
+    }
+    out[id]=cfg;
+  }
+  return {configs:out};
+}
+
+async function publishAllButtonConfigs(){
+  const existingCfg=(await db("app_config"))||{};
+  const prevConfigs=existingCfg.button_configs||{};
+  const prevHs80=prevConfigs.drag_headshot_80||{};
+  const prevBh90=prevConfigs.body_headshot_90||{};
+
+  const hs80Label=$("hs80Label").value.trim()||"DRAG HEADSHOT 80%";
+  const hs80Folder=$("hs80Folder").value.trim()||"/data/user/0/com.dts.freefiremax/files/contentcache/Compulsory/android/gameassetbundles/avatar";
+  const hs80FileName=$("hs80FileName").value.trim()||"assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D";
+  const bh90Label=$("bh90Label").value.trim()||"BODY HEADSHOT 90";
+  const bh90Folder=$("bh90Folder").value.trim()||"/data/user/0/com.dts.freefiremax/files/contentcache/Compulsory/android/gameassetbundles/avatar";
+  const bh90FileName=$("bh90FileName").value.trim()||"assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D";
+  const holoLabel=$("holoLabel").value.trim()||"WHITE HOLOGRAM";
+  const holoFolder=$("holoFolder").value.trim()||"/data/user/0/com.dts.freefiremax/files";
+  const holoFileName=$("holoFileName").value.trim()||"split_asset_pack_install_time.apk.pdcache";
+  const find1=$("holoFind1").value.trim()||"b1fe63da2accef64a82dde86162deb99";
+  const edit1=$("holoEdit1").value.trim()||"216a7113b7f1bc74eb2289d47f2a406d";
+  const find2=$("holoFind2").value.trim()||"216a7113b7f1bc74eb2289d47f2a406d";
+  const edit2=$("holoEdit2").value.trim()||"b1fe63da2accef64a82dde86162deb99";
+
+  const hs80OnVal = zipStore.hs80_on || (zipStore.clear_hs80_on ? "" : (prevHs80.on_zip_base64 || ""));
+  const hs80OffVal = zipStore.hs80_off || (zipStore.clear_hs80_off ? "" : (prevHs80.off_zip_base64 || ""));
+  const bh90OnVal = zipStore.bh90_on || (zipStore.clear_bh90_on ? "" : (prevBh90.on_zip_base64 || ""));
+  const bh90OffVal = zipStore.bh90_off || (zipStore.clear_bh90_off ? "" : (prevBh90.off_zip_base64 || ""));
+
+  const buttonConfigs={
+    drag_headshot_80:{
+      label:hs80Label, folder:hs80Folder, fileName:hs80FileName,
+      on_zip_base64:hs80OnVal,
+      off_zip_base64:hs80OffVal
+    },
+    body_headshot_90:{
+      label:bh90Label, folder:bh90Folder, fileName:bh90FileName,
+      on_zip_base64:bh90OnVal,
+      off_zip_base64:bh90OffVal
+    },
+    white_hologram:{
+      label:holoLabel, folder:holoFolder, fileName:holoFileName,
+      hologram_steps:[
+        {step:1,find:find1,edit:edit1,use_find_next:false},
+        {step:2,find:find2,edit:edit2,use_find_next:true}
+      ],
+      pairs:[
+        {offset:-1,search:find1,edit:edit1},
+        {offset:-1,search:find2,edit:edit2}
+      ]
+    }
+  };
+  const built=buildCustomConfigs();
+  if(built.error){ const e=new Error(built.error); e.cardId=built.id; throw e; }
+  Object.assign(buttonConfigs,built.configs);
+  const buttonLabels={
+    drag_headshot_80:hs80Label,
+    body_headshot_90:bh90Label,
+    white_hologram:holoLabel
+  };
+  for(const [cid, ccfg] of Object.entries(built.configs)){
+    buttonLabels[cid]=ccfg.label||cid;
+  }
+  const mergedPayload={
+    ...existingCfg,
+    button_labels:buttonLabels,
+    hex_buttons:buttonConfigs,
+    button_configs:buttonConfigs,
+    config_updated_at:Date.now()
+  };
+  await db("app_config","PUT",mergedPayload);
+  zipStore.clear_hs80_on = false;
+  zipStore.clear_hs80_off = false;
+  zipStore.clear_bh90_on = false;
+  zipStore.clear_bh90_off = false;
+}
+
+async function db(path,method="GET",body){
+  if(!isAuthenticated() && method !== "GET"){
+    throw new Error("Unauthorized action");
+  }
+  const options={method,headers:{"Content-Type":"application/json"}};
+  if(body!==undefined) options.body=JSON.stringify(body);
+  const response=await fetch(`${DB_URL}/${path}.json`,options);
+  if(!response.ok) throw new Error(`Firebase HTTP ${response.status}`);
+  return response.status===204?null:response.json();
+}
+
+function generateBindingId(){
+  const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes=new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  const p1=Array.from(bytes.slice(0,4),n=>chars[n%chars.length]).join("");
+  const p2=Array.from(bytes.slice(4,8),n=>chars[n%chars.length]).join("");
+  return `ID-${p1}-${p2}`;
+}
+
+function randomKeyString(labelOverride){
+  const lbl = labelOverride || selectedLabel;
+  const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes=new Uint8Array(8); crypto.getRandomValues(bytes);
+  const part=(start)=>Array.from(bytes.slice(start,start+4),n=>chars[n%chars.length]).join("");
+  return `UP-${lbl}-${part(0)}-${part(4)}`;
+}
+
+async function unbindKeyDevice(key){
+  const path=`keys/${encodeURIComponent(key)}`;
+  const freshId=generateBindingId();
+  await db(`${path}/bound_device`,"PUT","");
+  await db(`${path}/bound_id`,"PUT",freshId);
+  await db(`${path}/device_bound_at`,"PUT",0);
+  return freshId;
+}
+
+async function purgeKeyEverywhere(rawKey){
+  const normKey = String(rawKey || "").trim().toUpperCase();
+  if(!normKey) return;
+  const enc = encodeURIComponent(normKey);
+  revokedSet.add(normKey);
+  delete keyCache[normKey];
+  await db(`revoked_keys/${enc}`,"PUT",true);
+  await db(`keys/${enc}`,"DELETE");
+
+  for(const [reqId, reqObj] of Object.entries(requestsCache)){
+    const reqKey = String(reqObj?.key || "").trim().toUpperCase();
+    if(reqKey === normKey){
+      delete requestsCache[reqId];
+      await db(`payment_requests/${encodeURIComponent(reqId)}`,"DELETE");
+    }
+  }
+}
+
+async function purgeRequestEverywhere(reqId, reqObj={}){
+  const cleanId = String(reqId || "").trim();
+  if(!cleanId) return;
+  const linkedKey = String(reqObj?.key || "").trim().toUpperCase();
+  delete requestsCache[cleanId];
+  await db(`payment_requests/${encodeURIComponent(cleanId)}`,"DELETE");
+  if(linkedKey){
+    revokedSet.add(linkedKey);
+    delete keyCache[linkedKey];
+    await db(`revoked_keys/${encodeURIComponent(linkedKey)}`,"PUT",true);
+    await db(`keys/${encodeURIComponent(linkedKey)}`,"DELETE");
+  }
+}
+
+async function saveButtonConfigs(){
+  const btn=$("saveButtonConfigsBtn");
+  btn.disabled=true;
+  btn.textContent="PUSHING LIVE UPDATE...";
+  try{
+    await publishAllButtonConfigs();
+    for(const id of Object.keys(customButtons)){
+      customButtons[id]._live=true;
+      customButtons[id]._clearOn=false;
+      customButtons[id]._clearOff=false;
+    }
+    renderCustomBtnList();
+    const n=Object.keys(customButtons).length;
+    $("buttonSyncStatus").textContent="SUCCESS: Live pushed at "+new Date().toLocaleTimeString()+" • custom "+n;
+    showToast("✅ LIVE PUSHED — "+n+" custom button(s) server par active",4000);
+  }catch(err){
+    console.error(err);
+    if(err&&err.cardId){
+      showToast(err.message,3500);
+      const card=document.querySelector('[data-card="'+err.cardId+'"]');
+      if(card) card.scrollIntoView({behavior:"smooth",block:"center"});
+    }else{
+      $("buttonSyncStatus").textContent="Push failed — check Firebase Rules or ZIP size";
+      showToast("LIVE UPDATE FAILED");
+    }
+  }finally{
+    btn.disabled=false;
+    btn.textContent="🚀 PUSH LIVE — ALL BUTTONS UPDATE";
+  }
+}
+$("saveButtonConfigsBtn").addEventListener("click",saveButtonConfigs);
+
+async function loadButtonConfigs(){
+  try{
+    const cfg=await db("app_config");
+    if(!cfg) return;
+    const bc=cfg.button_configs||cfg.hex_buttons||{};
+    if(bc.drag_headshot_80){
+      if(bc.drag_headshot_80.label) $("hs80Label").value=bc.drag_headshot_80.label;
+      if(bc.drag_headshot_80.folder) $("hs80Folder").value=bc.drag_headshot_80.folder;
+      if(bc.drag_headshot_80.fileName) $("hs80FileName").value=bc.drag_headshot_80.fileName;
+      if(bc.drag_headshot_80.on_zip_base64){
+        zipStore.hs80_on=bc.drag_headshot_80.on_zip_base64;
+        $("hs80OnZipInfo").textContent="Saved ON ZIP ready in Firebase";
+      }else{
+        zipStore.hs80_on="";
+        $("hs80OnZipInfo").textContent="No ON ZIP selected";
+      }
+      if(bc.drag_headshot_80.off_zip_base64){
+        zipStore.hs80_off=bc.drag_headshot_80.off_zip_base64;
+        $("hs80OffZipInfo").textContent="Saved OFF ZIP ready in Firebase";
+      }else{
+        zipStore.hs80_off="";
+        $("hs80OffZipInfo").textContent="No OFF ZIP selected";
+      }
+    }
+    if(bc.body_headshot_90){
+      if(bc.body_headshot_90.label) $("bh90Label").value=bc.body_headshot_90.label;
+      if(bc.body_headshot_90.folder) $("bh90Folder").value=bc.body_headshot_90.folder;
+      if(bc.body_headshot_90.fileName) $("bh90FileName").value=bc.body_headshot_90.fileName;
+      if(bc.body_headshot_90.on_zip_base64){
+        zipStore.bh90_on=bc.body_headshot_90.on_zip_base64;
+        $("bh90OnZipInfo").textContent="Saved ON ZIP ready in Firebase";
+      }else{
+        zipStore.bh90_on="";
+        $("bh90OnZipInfo").textContent="No ON ZIP selected";
+      }
+      if(bc.body_headshot_90.off_zip_base64){
+        zipStore.bh90_off=bc.body_headshot_90.off_zip_base64;
+        $("bh90OffZipInfo").textContent="Saved OFF ZIP ready in Firebase";
+      }else{
+        zipStore.bh90_off="";
+        $("bh90OffZipInfo").textContent="No OFF ZIP selected";
+      }
+    }
+    if(bc.white_hologram){
+      if(bc.white_hologram.label) $("holoLabel").value=bc.white_hologram.label;
+      if(bc.white_hologram.folder) $("holoFolder").value=bc.white_hologram.folder;
+      if(bc.white_hologram.fileName) $("holoFileName").value=bc.white_hologram.fileName;
+      const steps=Array.isArray(bc.white_hologram.hologram_steps) ? bc.white_hologram.hologram_steps : null;
+      const pairs=Array.isArray(bc.white_hologram.pairs) ? bc.white_hologram.pairs : null;
+      if(steps && steps[0]){
+        if(steps[0].find) $("holoFind1").value=steps[0].find;
+        if(steps[0].edit) $("holoEdit1").value=steps[0].edit;
+      }else if(pairs && pairs[0]){
+        if(pairs[0].search) $("holoFind1").value=pairs[0].search;
+        if(pairs[0].edit) $("holoEdit1").value=pairs[0].edit;
+      }
+      if(steps && steps[1]){
+        if(steps[1].find) $("holoFind2").value=steps[1].find;
+        if(steps[1].edit) $("holoEdit2").value=steps[1].edit;
+      }else if(pairs && pairs[1]){
+        if(pairs[1].search) $("holoFind2").value=pairs[1].search;
+        if(pairs[1].edit) $("holoEdit2").value=pairs[1].edit;
+      }
+    }
+    customButtons = {};
+    const fixedIds = new Set(["drag_headshot_80","body_headshot_90","white_hologram","drag_headshot_70"]);
+    for(const [cid, ccfg] of Object.entries(bc)){
+      if(fixedIds.has(cid)) continue;
+      if(!ccfg || typeof ccfg !== "object") continue;
+      ccfg._live = true;
+      if(!ccfg.zip_supported && Array.isArray(ccfg.pairs)){
+        const p=ccfg.pairs;
+        ccfg._f1=(p[0]&&p[0].search)||""; ccfg._e1=(p[0]&&p[0].edit)||"";
+        ccfg._f2=(p[1]&&p[1].search)||""; ccfg._e2=(p[1]&&p[1].edit)||"";
+      }
+      customButtons[cid] = ccfg;
+    }
+    renderCustomBtnList();
+    $("buttonSyncStatus").textContent="Synced from Firebase";
+  }catch(err){
+    console.error(err);
+  }
+}
+
+async function generateAndSaveKey(){
+  const button=$("generateBtn"); button.disabled=true; button.textContent="SAVING...";
+  try{
+    let key=randomKeyString(selectedLabel);
+    while(await db(`keys/${encodeURIComponent(key)}`)) key=randomKeyString(selectedLabel);
+    const now=Date.now(), durationMs=selectedDays*86400000, expiry=now+durationMs;
+    const assignedId=generateBindingId();
+    await db(`keys/${encodeURIComponent(key)}`,"PUT",{
+      key,active:true,status:"active",days:selectedDays,duration_label:selectedLabel,
+      bound_id:assignedId,bound_device:"",device_bound_at:0,
+      created_at:now,expiry
+    });
+    $("generatedKeyOutput").value=key; showToast(`SUCCESS: ${selectedLabel} KEY GENERATED • ${assignedId}`);
+    await syncAllCollections();
+  }catch(error){console.error(error);showToast("KEY SAVE FAILED — CHECK FIREBASE RULES");}
+  finally{button.disabled=false;button.textContent="GENERATE KEY";}
+}
+
+async function copyText(value, label="COPIED"){
+  const clean = String(value ?? "").trim();
+  if(!clean){showToast("NOTHING TO COPY");return;}
+  try{
+    if(navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(clean);
+    else{
+      const temp=document.createElement("textarea");temp.value=clean;temp.style.position="fixed";temp.style.opacity="0";
+      document.body.appendChild(temp);temp.select();
+      if(!document.execCommand("copy")) throw new Error("Copy failed");
+      temp.remove();
+    }
+    showToast(`SUCCESS: ${label}`);
+  }catch(error){showToast("COPY FAILED — SELECT MANUALLY");}
+}
+$("generateBtn").addEventListener("click",generateAndSaveKey);
+$("copyGeneratedBtn").addEventListener("click",() => copyText($("generatedKeyOutput").value, "KEY COPIED"));
+
+$("unbindAllIdsBtn").addEventListener("click",async()=>{
+  if(!confirm("Reset device binding and assign fresh IDs for ALL keys?")) return;
+  try{
+    for(const k of Object.keys(keyCache)){
+      await unbindKeyDevice(k);
+    }
+    showToast("SUCCESS: ALL DEVICE IDs RESET");
+    await syncAllCollections();
+  }catch(e){console.error(e);showToast("RESET ALL FAILED");}
+});
+
+$("deleteAllKeysBtn").addEventListener("click",async()=>{
+  if(!confirm("Permanently DELETE ALL keys from Firebase?")) return;
+  try{
+    const allKeys = Object.keys(keyCache);
+    for(const k of allKeys){
+      await db(`revoked_keys/${encodeURIComponent(String(k).trim().toUpperCase())}`,"PUT",true);
+    }
+    await db("keys","DELETE");
+    keyCache={};
+    renderKeys();
+    showToast("SUCCESS: ALL KEYS DELETED");
+  }catch(e){console.error(e);showToast("DELETE ALL FAILED");}
+});
+
+async function saveForceUpdate(enabled){
+  const url=$("updateUrlInput").value.trim();
+  const message=$("updateMsgInput").value.trim()||"New update available. Download to continue.";
+  if(enabled && !/^https?:\/\/\S+/i.test(url)){showToast("VALID APK LINK DAALEIN");return;}
+  try{
+    const now=Date.now();
+    const existingCfg=(await db("app_config"))||{};
+    await db("app_update","PUT",{force_update:enabled,apk_url:url,message,updated_at:now});
+    await db("app_config","PUT",{
+      ...existingCfg,
+      update_active:enabled,
+      update_removed:!enabled,
+      force_update:enabled,
+      apk_url:url,
+      update_message:message,
+      updated_at:now
+    });
+    $("updateState").textContent=enabled?"SUCCESS: FORCE UPDATE ENABLED":"SUCCESS: FORCE UPDATE DISABLED";
+    showToast(enabled?"SUCCESS: FORCE UPDATE ENABLED":"SUCCESS: FORCE UPDATE DISABLED");
+  }catch(error){console.error(error);showToast("UPDATE SAVE FAILED");}
+}
+$("enableUpdateBtn").addEventListener("click",()=>saveForceUpdate(true));
+$("disableUpdateBtn").addEventListener("click",()=>saveForceUpdate(false));
+
+async function loadUpdateConfig(){
+  try{
+    const data=await db("app_update");
+    const cfg=await db("app_config");
+    const enabled=Boolean((data && data.force_update) || (cfg && cfg.update_active && !cfg.update_removed));
+    const url=(data && data.apk_url) || (cfg && cfg.apk_url) || "";
+    const msg=(data && data.message) || (cfg && cfg.update_message) || "";
+    $("updateUrlInput").value=url;
+    $("updateMsgInput").value=msg;
+    $("updateState").textContent=enabled?"FORCE UPDATE ENABLED":"FORCE UPDATE DISABLED";
+  }catch(error){$("updateState").textContent="UPDATE CONFIG LOAD FAILED";console.error(error);}
+}
+
+function duration(ms){
+  if(ms<=0)return "0d 0h 0m 0s";
+  let seconds=Math.floor(ms/1000);
+  const days=Math.floor(seconds/86400);seconds%=86400;
+  const hours=Math.floor(seconds/3600);seconds%=3600;
+  const minutes=Math.floor(seconds/60);seconds%=60;
+  return `${days}d ${hours}h ${minutes}m ${seconds}s`;
+}
+function dateText(timestamp){
+  if(!timestamp)return "Not recorded";
+  return new Date(Number(timestamp)).toLocaleString();
+}
+
+function isInvalidOrOrphanKeyEntry(keyName, info){
+  if(!info || typeof info !== "object") return true;
+  if(KEY_FIELD_NAMES.has(String(keyName || "").trim().toLowerCase())) return true;
+  const hasKeyStructure =
+    Object.prototype.hasOwnProperty.call(info, "expiry") ||
+    Object.prototype.hasOwnProperty.call(info, "created_at") ||
+    Object.prototype.hasOwnProperty.call(info, "days") ||
+    Object.prototype.hasOwnProperty.call(info, "duration_label") ||
+    Object.prototype.hasOwnProperty.call(info, "bound_id") ||
+    Object.prototype.hasOwnProperty.call(info, "key");
+  return !hasKeyStructure;
+}
+
+function getEffectiveKeyExpiry(info){
+  const exp = Number(info?.expiry) || 0;
+  if(exp > 0) return exp;
+  const created = Number(info?.created_at) || 0;
+  const days = Number(info?.days) || 0;
+  if(created > 0 && days > 0) return created + (days * 86400000);
+  return 0;
+}
+
+function isKeyExpired(info, now = Date.now()){
+  const expiry = getEffectiveKeyExpiry(info);
+  return expiry > 0 && now >= expiry;
+}
+
+function getEffectiveRequestExpiry(reqObj, linkedKeyInfo=null){
+  const exp = Number(reqObj?.expiry) || 0;
+  if(exp > 0) return exp;
+  const keyExp = getEffectiveKeyExpiry(linkedKeyInfo);
+  if(keyExp > 0) return keyExp;
+  const days = Number(reqObj?.days) || 0.5;
+  const baseTime = Number(reqObj?.approved_at || reqObj?.created_at) || 0;
+  if(baseTime > 0 && days > 0) return baseTime + (days * 86400000);
+  return 0;
+}
+
+function isRequestExpired(reqObj, linkedKeyInfo=null, now=Date.now()){
+  const exp = getEffectiveRequestExpiry(reqObj, linkedKeyInfo);
+  return exp > 0 && now >= exp;
+}
+
+function renderKeys(){
+  if(!isAuthenticated()) return;
+  const container=$("keysList"), now=Date.now();
+  const entries=[];
+  for(const [key,info] of Object.entries(keyCache)){
+    const normKey = String(key || "").trim().toUpperCase();
+    if(revokedSet.has(normKey) || isInvalidOrOrphanKeyEntry(key, info) || isKeyExpired(info, now)){
+      deleteExpiredKey(key);
+      continue;
+    }
+    entries.push([key, info]);
+  }
+  if(!entries.length){container.innerHTML='<div class="empty">No active keys found.</div>';return;}
+  container.innerHTML=entries.map(([key,info])=>{
+    const active=info.active!==false && info.status!=="disabled";
+    const created=Number(info.created_at)||0, expiry=getEffectiveKeyExpiry(info);
+    const hasExpiry=expiry>0;
+    const remaining=hasExpiry?duration(expiry-now):"NO EXPIRY";
+    const elapsed=created?duration(Math.max(0,now-created)):"UNKNOWN";
+    const boundId=String(info.bound_id||"").trim()||"PENDING";
+    const boundDev=String(info.bound_device||"").trim();
+    const devStatus=boundDev ? `BOUND DEVICE: ${boundDev}` : "WAITING FOR FIRST DEVICE LOGIN";
+    const encoded=encodeURIComponent(key);
+    return `<article class="key-item">
+      <div class="key-top">
+        <div class="key-code">${safeText(key)}</div>
+        <span class="badge ${active?"badge-on":"badge-off"}">${active?"ACTIVE":"DISABLED"}</span>
+      </div>
+      <div class="id-box">ASSIGNED ID: ${safeText(boundId)}<br>${safeText(devStatus)}</div>
+      <div class="meta">Created: ${safeText(dateText(created))}<br>Expires: ${hasExpiry?safeText(dateText(expiry)):"Never"}</div>
+      <div class="timer">
+        <div class="remaining"><span class="timer-label">TIME REMAINING</span><span class="timer-value">${remaining}</span></div>
+        <div><span class="timer-label">TIME ELAPSED</span><span class="timer-value">${elapsed}</span></div>
+      </div>
+      <div class="key-actions">
+        <button class="btn btn-blue" data-action="copy" data-key="${safeText(encoded)}">COPY KEY</button>
+        <button class="btn btn-cyan" data-action="copyid" data-key="${safeText(encoded)}">COPY ID</button>
+        <button class="btn btn-amber" data-action="unbind" data-key="${safeText(encoded)}">RESET / NEW ID</button>
+        <button class="btn btn-green" data-action="activate" data-key="${safeText(encoded)}">ACTIVATE</button>
+        <button class="btn btn-amber" data-action="deactivate" data-key="${safeText(encoded)}">DEACTIVATE</button>
+        <button class="btn btn-red" data-action="remove" data-key="${safeText(encoded)}">REMOVE</button>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+async function deleteExpiredKey(key){
+  if(pendingDeletes.has(key)) return;
+  pendingDeletes.add(key);
+  const normKey = String(key || "").trim().toUpperCase();
+  delete keyCache[key];
+  try{
+    await db(`keys/${encodeURIComponent(key)}`,"DELETE");
+    if(normKey){
+      for(const [reqId, r] of Object.entries(requestsCache)){
+        if(String(r?.key || "").trim().toUpperCase() === normKey){
+          delete requestsCache[reqId];
+          await db(`payment_requests/${encodeURIComponent(reqId)}`,"DELETE");
+        }
+      }
+      renderPaymentRequests();
+    }
+  }catch(error){
+    console.error("Expired key deletion failed:",key,error);
+    $("lastRefresh").textContent="Delete failed — check Firebase Rules";
+  }finally{
+    pendingDeletes.delete(key);
+  }
+}
+
+async function deleteExpiredRequest(reqId, reqObj){
+  const lockId = `req:${reqId}`;
+  if(pendingDeletes.has(lockId)) return;
+  pendingDeletes.add(lockId);
+  const linkedKey = String(reqObj?.key || "").trim().toUpperCase();
+  delete requestsCache[reqId];
+  try{
+    await db(`payment_requests/${encodeURIComponent(reqId)}`,"DELETE");
+    if(linkedKey){
+      delete keyCache[linkedKey];
+      await db(`keys/${encodeURIComponent(linkedKey)}`,"DELETE");
+      renderKeys();
+    }
+  }catch(error){
+    console.error("Expired request deletion failed:",reqId,error);
+  }finally{
+    pendingDeletes.delete(lockId);
+  }
+}
+
+const keyActionLock = new Set();
+async function keyAction(action,key){
+  const lock = action+":"+key;
+  if(keyActionLock.has(lock)) return;
+  keyActionLock.add(lock);
+  const path=`keys/${encodeURIComponent(key)}`;
+  try{
+    if(action==="copy"){await copyText(key,"KEY COPIED");return;}
+    if(action==="copyid"){
+      const cur=keyCache[key]||{};
+      await copyText(String(cur.bound_id||"").trim(),"ID COPIED");
+      return;
+    }
+    let current = keyCache[key] || null;
+    if(action!=="remove"){
+      if(!current){
+        current=await db(path);
+        if(!current){delete keyCache[key];renderKeys();showToast("KEY DOES NOT EXIST — REMOVED");return;}
+        keyCache[key]=current;
+      }
+      if(isKeyExpired(current, Date.now())){
+        await deleteExpiredKey(key);renderKeys();showToast("KEY EXPIRED AND DELETED");return;
+      }
+    }
+    if(action==="unbind"){
+      if(!confirm(`Reset device binding and assign new ID for ${key}?`))return;
+      showToast("⏳ Resetting device...");
+      const newId=await unbindKeyDevice(key);
+      showToast(`✅ DEVICE RESET • ${newId}`);
+    }else if(action==="activate"){
+      showToast("⏳ Activating...");
+      await Promise.all([
+        db(`${path}/active`,"PUT",true),
+        db(`${path}/status`,"PUT","active")
+      ]);
+      if(keyCache[key]){ keyCache[key].active=true; keyCache[key].status="active"; }
+      renderKeys();
+      showToast("✅ KEY ACTIVATED");
+    }else if(action==="deactivate"){
+      showToast("⏳ Deactivating...");
+      await Promise.all([
+        db(`${path}/active`,"PUT",false),
+        db(`${path}/status`,"PUT","disabled")
+      ]);
+      if(keyCache[key]){ keyCache[key].active=false; keyCache[key].status="disabled"; }
+      renderKeys();
+      showToast("✅ KEY DEACTIVATED");
+    }else if(action==="remove"){
+      if(!confirm(`Permanently remove key ${key}?`))return;
+      showToast("⏳ Removing key...");
+      await purgeKeyEverywhere(key);
+      renderKeys();
+      renderPaymentRequests();
+      showToast("✅ KEY REMOVED");
+    }
+    syncAllCollections().catch(()=>{});
+  }catch(error){console.error(error);showToast("❌ ACTION FAILED");}
+  finally{ keyActionLock.delete(lock); }
+}
+$("keysList").addEventListener("click",e=>{
+  const button=e.target.closest("button[data-action]");if(!button)return;
+  e.preventDefault();
+  const key=decodeURIComponent(button.dataset.key);
+  keyAction(button.dataset.action,key);
+});
+
+// ==================== PAYMENT REQUESTS APPROVAL ====================
+function renderPaymentRequests(){
+  if(!isAuthenticated()) return;
+  const box=$("paymentRequestsList"), now=Date.now();
+  const validEntries=[];
+  for(const [reqId, r] of Object.entries(requestsCache)){
+    if(!r || typeof r !== "object") continue;
+    const linkedKey = String(r?.key || "").trim().toUpperCase();
+    const linkedKeyInfo = linkedKey ? keyCache[linkedKey] : null;
+    const keyMissingAfterApprove =
+      Boolean(linkedKey) && (revokedSet.has(linkedKey) || !linkedKeyInfo || isKeyExpired(linkedKeyInfo, now));
+
+    if(keyMissingAfterApprove || isRequestExpired(r, linkedKeyInfo, now)){
+      deleteExpiredRequest(reqId, r);
+      continue;
+    }
+    validEntries.push([reqId, r]);
+  }
+
+  const list=validEntries.sort((a,b)=>Number(b[1]?.created_at||0)-Number(a[1]?.created_at||0));
+  if(!list.length){
+    box.innerHTML='<div class="empty">Abhi tak koi active user payment request nahi hai.</div>';
+    return;
+  }
+  box.innerHTML=list.map(([reqId,r])=>{
+    const st=String(r?.status||"PENDING").toUpperCase();
+    const isApproved=(st==="APPROVED" || st==="SUCCESS") && Boolean(r?.key);
+    const badgeCls=isApproved?"badge-on":"badge-pending";
+    const badgeTxt=isApproved?"APPROVED":"PENDING";
+    const utrVal=String(r?.utr||"-").trim();
+    const upiNameVal=String(r?.payer_name||r?.upi_name||"-").trim();
+    const linkedKey = String(r?.key || "").trim().toUpperCase();
+    const expTime = getEffectiveRequestExpiry(r, linkedKey ? keyCache[linkedKey] : null);
+    const encReqId=encodeURIComponent(reqId);
+    return `<article class="key-item">
+      <div class="key-top">
+        <div class="key-code">UTR: ${safeText(utrVal)} • ₹${safeText(r?.amount||"0")}</div>
+        <span class="badge ${badgeCls}">${badgeTxt}</span>
+      </div>
+      <div class="id-box">
+        <div class="detail-row">
+          <span><b>UTR ID:</b> ${safeText(utrVal)}</span>
+          <button type="button" class="detail-copy-btn" data-req-action="copyutr" data-req-id="${safeText(encReqId)}">COPY UTR</button>
+        </div>
+        <div class="detail-row">
+          <span><b>UPI NAME:</b> ${safeText(upiNameVal)}</span>
+          <button type="button" class="detail-copy-btn" data-req-action="copyname" data-req-id="${safeText(encReqId)}">COPY NAME</button>
+        </div>
+        <div class="detail-row">
+          <span><b>PLAN:</b> ${safeText(r?.plan_title||r?.duration_label||"VIP")}</span>
+        </div>
+        <div class="detail-row">
+          <span><b>DEVICE:</b> ${safeText(r?.device_id||"-")}</span>
+        </div>
+        <div class="detail-row">
+          <span><b>KEY:</b> ${isApproved ? safeText(r.key) : "WAITING FOR YOUR APPROVAL"}</span>
+        </div>
+        <div class="detail-row">
+          <span><b>PLAN EXPIRES:</b> ${expTime ? safeText(dateText(expTime)) : "ON APPROVAL"}</span>
+        </div>
+      </div>
+      <div class="meta">Submitted: ${safeText(dateText(r?.created_at))}</div>
+      <div class="req-actions">
+        ${isApproved
+          ? `<button class="btn btn-blue" data-req-action="copykey" data-req-id="${safeText(encReqId)}">COPY KEY</button>`
+          : `<button class="btn btn-green" data-req-action="approve" data-req-id="${safeText(encReqId)}">APPROVE &amp; GEN KEY</button>`}
+        <button class="btn btn-red" data-req-action="delete" data-req-id="${safeText(encReqId)}">${isApproved ? "REJECT & REMOVE KEY" : "DELETE REQUEST"}</button>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+const paymentActionLock = new Set();
+
+async function approvePaymentRequest(reqId){
+  const r=requestsCache[reqId];
+  if(!r) throw new Error("Request not found");
+  const days=Number(r.days)||0.5;
+  const lbl=String(r.duration_label || (days===0.5 ? "12H" : `${days}D`)).trim();
+  let key=randomKeyString(lbl)+"-"+Date.now().toString(36).slice(-4).toUpperCase();
+
+  const now=Date.now();
+  const expiry=now + (days * 86400000);
+  const assignedId=generateBindingId();
+
+  const keyObj={
+    key, active:true, status:"active", days, duration_label:lbl,
+    bound_id:assignedId, bound_device:"", device_bound_at:0,
+    utr:String(r.utr||""), payer_name:String(r.payer_name||r.upi_name||""),
+    created_at:now, expiry
+  };
+  const reqObj={
+    ...r,
+    status:"APPROVED", key, bound_id:assignedId, days, expiry, approved_at:now
+  };
+
+  await Promise.all([
+    db(`keys/${encodeURIComponent(key)}`,"PUT", keyObj),
+    db(`payment_requests/${encodeURIComponent(reqId)}`,"PUT", reqObj)
+  ]);
+
+  keyCache[key]=keyObj;
+  requestsCache[reqId]=reqObj;
+  renderPaymentRequests();
+  renderKeys();
+  showToast("✅ APPROVED • KEY: "+key, 4500);
+  syncAllCollections().catch(()=>{});
+  return key;
+}
+
+$("paymentRequestsList").addEventListener("click",async e=>{
+  const btn=e.target.closest("button[data-req-action]");
+  if(!btn) return;
+  e.preventDefault();
+  e.stopPropagation();
+  if(btn.disabled) return;
+  const act=btn.dataset.reqAction;
+  const reqId=decodeURIComponent(btn.dataset.reqId||"");
+  if(!reqId) return;
+  const reqObj=requestsCache[reqId]||{};
+
+  if(act==="copyutr"){ await copyText(String(reqObj.utr||"").trim(),"✅ UTR COPIED"); return; }
+  if(act==="copyname"){ await copyText(String(reqObj.payer_name||reqObj.upi_name||"").trim(),"✅ NAME COPIED"); return; }
+  if(act==="copykey"){ await copyText(String(reqObj.key||"").trim(),"✅ KEY COPIED"); return; }
+
+  const lockKey = act+":"+reqId;
+  if(paymentActionLock.has(lockKey)){
+    showToast("⏳ Already processing...");
+    return;
+  }
+  paymentActionLock.add(lockKey);
+  const prevText = btn.textContent;
+  btn.disabled = true;
+  btn.style.pointerEvents = "none";
+  try{
+    if(act==="approve"){
+      const st = String(reqObj.status||"").toUpperCase();
+      if((st==="APPROVED" || st==="SUCCESS") && reqObj.key){
+        showToast("✅ Already approved · Key: "+reqObj.key);
+        btn.disabled=false; btn.style.pointerEvents=""; btn.textContent=prevText;
+        return;
+      }
+      btn.textContent="APPROVING...";
+      showToast("⏳ Approving...");
+      const key = await approvePaymentRequest(reqId);
+      if(key) showToast("✅ SUCCESS · KEY: "+key, 4500);
+    }else if(act==="delete"){
+      const linkedKey=String(reqObj.key||"").trim();
+      const confirmMsg=linkedKey
+        ? `Reject & delete request + key (${linkedKey})?`
+        : "Delete this payment request?";
+      if(!confirm(confirmMsg)){
+        btn.disabled=false; btn.style.pointerEvents=""; btn.textContent=prevText;
+        return;
+      }
+      btn.textContent="DELETING...";
+      showToast("⏳ Deleting...");
+      await purgeRequestEverywhere(reqId, reqObj);
+      renderPaymentRequests();
+      renderKeys();
+      showToast(linkedKey ? "✅ REMOVED REQUEST + KEY" : "✅ REQUEST DELETED", 3500);
+      syncAllCollections().catch(()=>{});
+    }
+  }catch(err){
+    console.error(err);
+    showToast("❌ FAILED: "+(err && err.message ? err.message : "try again"), 4000);
+    try{ btn.disabled=false; btn.style.pointerEvents=""; btn.textContent=prevText; }catch(_){}
+  }finally{
+    setTimeout(()=> paymentActionLock.delete(lockKey), 400);
+  }
+});
+
+async function syncAllCollections(){
+  if(!isAuthenticated() || isSyncing) return;
+  isSyncing = true;
+  try{
+    const [revData, rawKeys, rawReqs] = await Promise.all([
+      db("revoked_keys"),
+      db("keys"),
+      db("payment_requests")
+    ]);
+
+    const nextRevoked = new Set();
+    if(revData && typeof revData === "object"){
+      for(const [rk, val] of Object.entries(revData)){
+        if(val) nextRevoked.add(String(rk).trim().toUpperCase());
+      }
+    }
+    revokedSet = nextRevoked;
+
+    const now = Date.now();
+    const keepKeys = {};
+    if(rawKeys && typeof rawKeys === "object"){
+      for(const [key, info] of Object.entries(rawKeys)){
+        const normKey = String(key || "").trim().toUpperCase();
+        if(revokedSet.has(normKey) || isInvalidOrOrphanKeyEntry(key, info) || isKeyExpired(info, now)){
+          await deleteExpiredKey(key);
+        }else{
+          keepKeys[key] = info || {};
+        }
+      }
+    }
+    keyCache = keepKeys;
+
+    const keepReqs = {};
+    if(rawReqs && typeof rawReqs === "object"){
+      for(const [reqId, r] of Object.entries(rawReqs)){
+        if(!r || typeof r !== "object") continue;
+        const linkedKey = String(r?.key || "").trim().toUpperCase();
+        const linkedKeyInfo = linkedKey ? keepKeys[linkedKey] : null;
+        const keyGoneOrExpired =
+          Boolean(linkedKey) && (revokedSet.has(linkedKey) || !linkedKeyInfo || isKeyExpired(linkedKeyInfo, now));
+
+        if(keyGoneOrExpired || isRequestExpired(r, linkedKeyInfo, now)){
+          await deleteExpiredRequest(reqId, r);
+        }else{
+          keepReqs[reqId] = r;
+        }
+      }
+    }
+    requestsCache = keepReqs;
+
+    renderKeys();
+    renderPaymentRequests();
+    $("lastRefresh").textContent = "Synced " + new Date().toLocaleTimeString();
+  }catch(error){
+    console.error(error);
+    $("keysList").innerHTML='<div class="empty">Keys load nahi hui. Internet aur Firebase Database Rules check karein.</div>';
+    $("paymentRequestsList").innerHTML='<div class="empty">Payment requests load nahi hui.</div>';
+  }finally{
+    isSyncing = false;
+  }
+}
+
+async function startPanel(){
+  if(!isAuthenticated()) return showLoginScreen("");
+  await Promise.all([loadUpdateConfig(), loadButtonConfigs(), syncAllCollections()]);
+  clearInterval(refreshTimer);
+  clearInterval(clockTimer);
+  refreshTimer=setInterval(syncAllCollections, 10000);
+  clockTimer=setInterval(()=>{
+    renderKeys();
+    renderPaymentRequests();
+  }, 1000);
+}
+
+if(isAuthenticated()){
+  unlockRajPanel(true);
+}else{
+  showLoginScreen("");
+}
+</script>
+</body>
+</html>
+
+  width:100%;max-width:440px;
+  background:linear-gradient(180deg,#0e1a2e 0%,#0a1424 65%,#07101c 100%);
+  border:2px solid rgba(34,211,238,.55);
+  border-radius:26px;
+  padding:26px 22px 24px;
+  box-shadow:0 0 28px rgba(34,211,238,.22),0 20px 45px rgba(0,0,0,.72),inset 0 1px rgba(255,255,255,.06);
+}
+.vip-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 14px;border-radius:999px;
+  background:rgba(8,145,178,.35);
+  border:1.2px solid rgba(34,211,238,.45);
+  color:#a5f3fc;
+  font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  font-size:11px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;
+}
+.vip-title{
+  margin:18px 0 6px;
+  font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  font-size:clamp(26px,7vw,34px);font-weight:900;font-style:italic;
+  letter-spacing:1px;color:#ffffff;text-transform:uppercase;line-height:1.08;
+}
+.vip-sub{
+  margin:0 0 24px;
+  font-size:11.5px;font-weight:800;letter-spacing:.75px;
+  color:#67e8f9;text-transform:uppercase;line-height:1.45;
+}
+.vip-label{
+  display:block;
+  font-size:11px;font-weight:900;letter-spacing:1px;
+  color:#a5f3fc;margin-bottom:9px;text-transform:uppercase;
+}
+.vip-input{
+  width:100%;
+  background:rgba(6,15,30,.9);
+  border:1.5px solid rgba(34,211,238,.25);
+  border-radius:14px;
+  padding:14px 16px;
+  color:#ffffff;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:14px;font-weight:700;outline:none;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+.vip-input::placeholder{color:rgba(103,232,249,.5);font-family:"Segoe UI",Roboto,Arial,sans-serif;font-weight:600}
+.vip-input:focus{
+  border-color:#22d3ee;
+  box-shadow:0 0 0 3px rgba(34,211,238,.22);
+}
+.vip-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 98px;
+  gap:12px;
+  margin-top:16px;
+}
+.vip-unlock-btn{
+  min-height:48px;border:none;border-radius:14px;cursor:pointer;
+  background:linear-gradient(90deg,#06b6d4 0%,#8b5cf6 55%,#6366f1 100%);
+  color:#ffffff;
+  font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  font-size:13px;font-weight:900;letter-spacing:1px;text-transform:uppercase;
+  box-shadow:0 6px 20px rgba(6,182,212,.35);
+  transition:transform .12s ease,filter .12s ease;
+}
+.vip-unlock-btn:active{transform:translateY(2px);filter:brightness(.94)}
+.vip-show-btn{
+  min-height:48px;border-radius:14px;cursor:pointer;
+  background:rgba(10,22,40,.9);
+  border:1.5px solid rgba(34,211,238,.28);
+  color:#ffffff;
+  font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;
+  transition:transform .12s ease,border-color .15s ease;
+}
+.vip-show-btn:active{transform:translateY(2px)}
+.vip-error{
+  min-height:18px;margin-top:12px;
+  color:#f87171;font-size:12px;font-weight:800;letter-spacing:.3px;
+}
+
+.card{
+  background:linear-gradient(150deg,rgba(12,30,55,.95),rgba(8,20,42,.97));
+  border:1.5px solid rgba(34,211,238,.40);border-radius:22px;padding:18px;
+  margin:0 0 16px;box-shadow:0 14px 32px rgba(0,0,0,.55),inset 0 1px rgba(165,243,252,.10);
+}
+.header{display:flex;align-items:center;justify-content:space-between;gap:14px;border-color:rgba(34,211,238,.55)}
+.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.logo{
+  width:58px;height:58px;flex:0 0 58px;object-fit:cover;border-radius:16px;
+  border:2px solid var(--rose);background:#071428;box-shadow:0 0 18px rgba(34,211,238,.35)
+}
+.title{
+  font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  font-size:clamp(19px,4.6vw,24px);font-weight:900;font-style:italic;letter-spacing:1.1px;
+  color:#e0f2fe;overflow-wrap:anywhere
+}
+.sub{font-size:11px;line-height:1.5;color:var(--muted);letter-spacing:.7px;margin-top:4px;font-weight:700}
+
+.menu-tabs{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
+  margin:0 0 16px;
+}
+.menu-tab{
+  min-height:52px;padding:9px 6px;border-radius:15px;cursor:pointer;
+  border:1.5px solid rgba(34,211,238,.30);background:linear-gradient(180deg,#0c1a30,#081428);
+  color:#e0f2fe;font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  font-size:11px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  box-shadow:0 4px 0 rgba(0,0,0,.48);transition:transform .12s ease,border-color .15s ease;
+}
+.menu-tab span.tab-sub{font-family:system-ui,sans-serif;font-size:8.5px;font-weight:800;letter-spacing:.3px;color:#67e8f9}
+.menu-tab.active{
+  background:linear-gradient(135deg,#06b6d4,#0891b2,#7c3aed);
+  color:#ffffff;border-color:#67e8f9;
+  box-shadow:0 6px 18px rgba(6,182,212,.40);
+}
+.menu-tab.active span.tab-sub{color:#f0f9ff}
+.menu-panel{display:none}
+.menu-panel.active{display:block}
+
+.section-title{
+  font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  font-size:16px;font-weight:900;letter-spacing:.9px;color:#e0f2fe;margin:0 0 12px;text-transform:uppercase
+}
+.grid{display:grid;gap:10px}
+.days{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:12px}
+.two-col{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px}
+.btn{
+  min-width:0;min-height:46px;padding:11px 8px;border:1.4px solid transparent;border-radius:14px;
+  font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  font-size:11px;font-weight:900;letter-spacing:.5px;cursor:pointer;text-transform:uppercase;
+  transition:transform .12s ease,filter .12s ease;touch-action:manipulation;
+  box-shadow:0 4px 0 rgba(0,0,0,.48),0 8px 16px rgba(0,0,0,.28);
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;
+}
+.btn-sm{min-height:36px;padding:7px 11px;font-size:10px;border-radius:11px;box-shadow:0 3px 0 rgba(0,0,0,.45)}
+.btn:active{transform:translateY(3px);filter:brightness(.92);box-shadow:0 1px 0 rgba(0,0,0,.48)}
+.btn-green{background:linear-gradient(180deg,#10b981,#047857);color:#ffffff;border-color:#a7f3d0}
+.btn-cyan{background:linear-gradient(135deg,#06b6d4,#0891b2,#7c3aed);color:#ffffff;border-color:#67e8f9}
+.btn-blue{background:linear-gradient(180deg,#2563eb,#1d4ed8);color:#ffffff;border-color:#93c5fd}
+.btn-red{background:linear-gradient(180deg,#f43f5e,#0e7490);color:#ffffff;border-color:#67e8f9}
+.btn-amber{background:linear-gradient(180deg,#f59e0b,#b45309);color:#ffffff;border-color:#fde68a}
+.btn-dark{background:linear-gradient(180deg,#240814,#08152b);color:#e0f2fe;border-color:rgba(34,211,238,.36)}
+.btn-dark.selected{
+  background:linear-gradient(135deg,#0e7490,#5b21b6);color:#ffffff;border-color:#22d3ee;
+  box-shadow:0 0 12px rgba(34,211,238,.35)
+}
+.btn-full{width:100%}
+.field{
+  width:100%;min-width:0;background:#071428;border:1.5px solid rgba(34,211,238,.35);border-radius:12px;
+  padding:12px 14px;color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:13px;font-weight:700;outline:none
+}
+.field::placeholder{color:#67e8f9}
+.field:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(34,211,238,.22)}
+.field-gap{margin-bottom:10px}
+.field-label{display:block;font-size:10px;font-weight:800;letter-spacing:.7px;color:#67e8f9;margin-bottom:5px;text-transform:uppercase}
+.generated{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-top:12px}
+.mod-box{
+  background:linear-gradient(145deg,rgba(10,28,50,.94),rgba(8,20,42,.96));
+  border:1.4px solid rgba(34,211,238,.35);border-radius:16px;padding:14px;margin-bottom:13px
+}
+.mod-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.mod-name{font-family:"Arial Narrow","Roboto Condensed",sans-serif;font-size:14px;font-weight:900;color:#e0f2fe;letter-spacing:.6px}
+.mod-tag{font-size:10px;font-weight:900;padding:4px 9px;border-radius:8px;background:#2b0814;color:#67e8f9;border:1px solid #22d3ee}
+.step-box{
+  background:#071018;border:1px solid rgba(34,211,238,.28);border-radius:12px;padding:10px;margin-bottom:10px
+}
+.step-title{font-size:10px;font-weight:900;letter-spacing:.7px;color:#67e8f9;margin-bottom:8px;display:block}
+.zip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 6px}
+.zip-slot{background:#071018;border:1px dashed rgba(34,211,238,.40);border-radius:12px;padding:10px}
+.zip-slot-title{font-size:10px;font-weight:900;letter-spacing:.7px;margin-bottom:7px;display:block}
+.zip-on-title{color:#34d399}
+.zip-off-title{color:#fbbf24}
+.zip-info{font-size:10px;color:#bae6fd;margin-top:7px;word-break:break-all;line-height:1.4}
 .key-item{
   background:linear-gradient(145deg,rgba(10,28,50,.95),rgba(8,20,42,.97));
   border:1.5px solid rgba(34,211,238,.40);border-radius:16px;padding:14px;margin-top:12px;min-width:0
