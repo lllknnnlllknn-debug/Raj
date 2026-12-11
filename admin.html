@@ -553,7 +553,14 @@ button,input,label,select{font:inherit}
 
     <div class="menu-panel" id="menu3">
       <section class="card">
-        <h2 class="section-title">Menu 3 — APK Force Update</h2>
+        <h2 class="section-title">Menu 3 — APK Force Update (Only Older Versions)</h2>
+        <p class="notice" style="margin-top:0;margin-bottom:12px">
+          <b>Min Version Code</b> set karein (e.g. <code>43</code>). Jin users ka app <code>versionCode</code> isse kam hai, unhi ko force update lock aayega; naya APK (<code>versionCode &gt;= 43</code>) normal chalega. Sabhi versions ko force update karne ke liye <code>0</code> rakhein.
+        </p>
+        <div class="field-gap">
+          <label class="field-label" for="minVersionInput">Min Required Version Code (0 = All Versions)</label>
+          <input class="field" type="number" id="minVersionInput" min="0" step="1" placeholder="e.g. 43 (0 = all older &amp; current)">
+        </div>
         <div class="field-gap"><input class="field" type="url" id="updateUrlInput" placeholder="New APK Download Link (https://...)"></div>
         <div class="field-gap"><input class="field" type="text" id="updateMsgInput" placeholder="Update message"></div>
         <div class="grid two-col" style="margin-bottom:0">
@@ -1479,21 +1486,46 @@ $("deleteAllKeysBtn").addEventListener("click",async()=>{
   }catch(e){console.error(e);showToast("DELETE ALL FAILED");}
 });
 
+function parseMinVersionCode(){
+  const raw = $("minVersionInput") ? $("minVersionInput").value.trim() : "";
+  if(!raw) return 0;
+  const n = parseInt(raw, 10);
+  return (!Number.isNaN(n) && n > 0) ? n : 0;
+}
+
 async function saveForceUpdate(enabled){
   const url=$("updateUrlInput").value.trim();
   const message=$("updateMsgInput").value.trim()||"New update available. Download to continue.";
+  const minVer = enabled ? parseMinVersionCode() : 0;
   if(enabled && !/^https?:\/\/\S+/i.test(url)){showToast("VALID APK LINK DAALEIN");return;}
   try{
     const now=Date.now();
     const existingCfg=(await db("app_config"))||{};
-    await db("app_update","PUT",{force_update:enabled,apk_url:url,message,updated_at:now});
+    await db("app_update","PUT",{
+      force_update:enabled,
+      min_version_code:minVer,
+      apk_url:url,
+      message,
+      updated_at:now
+    });
     await db("app_config","PUT",{
       ...existingCfg,
-      update_active:enabled, update_removed:!enabled, force_update:enabled,
-      apk_url:url, update_message:message, updated_at:now
+      update_active:enabled,
+      update_removed:!enabled,
+      force_update:enabled,
+      min_version_code:minVer,
+      apk_url:url,
+      update_message:message,
+      updated_at:now
     });
-    $("updateState").textContent=enabled?"SUCCESS: FORCE UPDATE ENABLED":"SUCCESS: FORCE UPDATE DISABLED";
-    showToast(enabled?"SUCCESS: FORCE UPDATE ENABLED":"SUCCESS: FORCE UPDATE DISABLED");
+    if(!enabled && $("minVersionInput")) $("minVersionInput").value = "";
+    const verText = minVer > 0 ? ` (vCode < ${minVer})` : " (All versions)";
+    $("updateState").textContent=enabled
+      ? `SUCCESS: FORCE UPDATE ENABLED${verText}`
+      : "SUCCESS: FORCE UPDATE DISABLED";
+    showToast(enabled
+      ? `SUCCESS: FORCE UPDATE ENABLED${verText}`
+      : "SUCCESS: FORCE UPDATE DISABLED");
   }catch(error){console.error(error);showToast("UPDATE SAVE FAILED");}
 }
 $("enableUpdateBtn").addEventListener("click",()=>saveForceUpdate(true));
@@ -1506,9 +1538,12 @@ async function loadUpdateConfig(){
     const enabled=Boolean((data && data.force_update) || (cfg && cfg.update_active && !cfg.update_removed));
     const url=(data && data.apk_url) || (cfg && cfg.apk_url) || "";
     const msg=(data && data.message) || (cfg && cfg.update_message) || "";
+    const minVer=Number((data && data.min_version_code) ?? (cfg && cfg.min_version_code) ?? 0) || 0;
     $("updateUrlInput").value=url;
     $("updateMsgInput").value=msg;
-    $("updateState").textContent=enabled?"FORCE UPDATE ENABLED":"FORCE UPDATE DISABLED";
+    if($("minVersionInput")) $("minVersionInput").value = minVer > 0 ? String(minVer) : "";
+    const verText = enabled && minVer > 0 ? ` (vCode < ${minVer})` : (enabled ? " (All versions)" : "");
+    $("updateState").textContent=enabled ? `FORCE UPDATE ENABLED${verText}` : "FORCE UPDATE DISABLED";
   }catch(error){$("updateState").textContent="UPDATE CONFIG LOAD FAILED";console.error(error);}
 }
 
