@@ -132,7 +132,7 @@ button,input,label,select{font:inherit}
 .sub{font-size:11px;line-height:1.5;color:var(--muted);letter-spacing:.7px;margin-top:4px;font-weight:700}
 
 .menu-tabs{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
   margin:0 0 16px;
 }
 .menu-tab{
@@ -258,10 +258,10 @@ button,input,label,select{font:inherit}
 .notice{font-size:11px;line-height:1.55;color:#bae6fd;margin-top:8px}
 @media(min-width:560px){
   body{padding:22px 18px 42px}.card{padding:21px;margin-bottom:18px}
+  .menu-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
   .key-actions{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
 @media(max-width:560px){
-  .menu-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .slots{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:520px){
@@ -333,6 +333,14 @@ button,input,label,select{font:inherit}
       <button type="button" class="menu-tab" data-menu="menu3">
         MENU 3
         <span class="tab-sub">APK UPDATE</span>
+      </button>
+      <button type="button" class="menu-tab" data-menu="menu5">
+        FREE KEY
+        <span class="tab-sub">ONLINE LINK</span>
+      </button>
+      <button type="button" class="menu-tab" data-menu="menu6">
+        SETUP VIDEO
+        <span class="tab-sub">VIDEO LINK</span>
       </button>
     </nav>
 
@@ -553,6 +561,50 @@ button,input,label,select{font:inherit}
           <button class="btn btn-red" id="disableUpdateBtn">DISABLE UPDATE</button>
         </div>
         <div class="statusline"><span id="updateState">Update setting loading...</span><span>LIVE CONFIG</span></div>
+      </section>
+    </div>
+
+    <div class="menu-panel" id="menu5">
+      <section class="card">
+        <h2 class="section-title">Free Key Menu — Online Free Key Link</h2>
+        <p class="notice" style="margin-top:0;margin-bottom:12px">
+          Yahan aap jo bhi <b>Free Key Link</b> (Linkvertise, Terabox, Telegram, Website, ya koi bhi URL) save karenge, wo app ke <b>FREE KEY</b> button par click karte hi open hoga.
+        </p>
+        <div class="field-gap">
+          <label class="field-label" for="freeKeyUrlInput">Free Key Link (https://...)</label>
+          <input class="field" type="url" id="freeKeyUrlInput" placeholder="https://example.com/free-key">
+        </div>
+        <div class="field-gap">
+          <label class="field-label" for="freeKeyLabelInput">App Button Text (Optional)</label>
+          <input class="field" type="text" id="freeKeyLabelInput" placeholder="FREE KEY">
+        </div>
+        <div class="grid two-col" style="margin-bottom:0">
+          <button type="button" class="btn btn-green" id="saveFreeKeyBtn">SAVE FREE KEY LINK</button>
+          <button type="button" class="btn btn-red" id="clearFreeKeyBtn">CLEAR FREE KEY LINK</button>
+        </div>
+        <div class="statusline"><span id="freeKeyStatus">Free key link loading...</span><span>LIVE CONFIG</span></div>
+      </section>
+    </div>
+
+    <div class="menu-panel" id="menu6">
+      <section class="card">
+        <h2 class="section-title">Setup Video Menu — Online Setup Video Link</h2>
+        <p class="notice" style="margin-top:0;margin-bottom:12px">
+          Yahan aap jo bhi <b>Setup Video Link</b> (YouTube, Drive, Telegram, ya koi bhi video URL) save karenge, wo app ke <b>SETUP VIDEO</b> button par click karte hi open hoga.
+        </p>
+        <div class="field-gap">
+          <label class="field-label" for="setupVideoUrlInput">Setup Video Link (https://...)</label>
+          <input class="field" type="url" id="setupVideoUrlInput" placeholder="https://youtube.com/watch?v=...">
+        </div>
+        <div class="field-gap">
+          <label class="field-label" for="setupVideoLabelInput">App Button Text (Optional)</label>
+          <input class="field" type="text" id="setupVideoLabelInput" placeholder="SETUP VIDEO">
+        </div>
+        <div class="grid two-col" style="margin-bottom:0">
+          <button type="button" class="btn btn-green" id="saveSetupVideoBtn">SAVE SETUP VIDEO LINK</button>
+          <button type="button" class="btn btn-red" id="clearSetupVideoBtn">CLEAR SETUP VIDEO LINK</button>
+        </div>
+        <div class="statusline"><span id="setupVideoStatus">Setup video link loading...</span><span>LIVE CONFIG</span></div>
       </section>
     </div>
   </div>
@@ -1210,10 +1262,88 @@ async function saveButtonConfigs(){
 }
 $("saveButtonConfigsBtn").addEventListener("click",saveButtonConfigs);
 
+async function saveFreeKeyLink(clearMode=false){
+  const rawUrl = clearMode ? "" : $("freeKeyUrlInput").value.trim();
+  const rawLabel = clearMode ? "FREE KEY" : ($("freeKeyLabelInput").value.trim() || "FREE KEY");
+  if(!clearMode && !/^https?:\/\/\S+/i.test(rawUrl)){
+    showToast("VALID FREE KEY LINK DAALEIN (https://...)");
+    return;
+  }
+  try{
+    const existingCfg = (await db("app_config")) || {};
+    await db("app_config", "PUT", {
+      ...existingCfg,
+      free_key_url: rawUrl,
+      free_key_label: rawLabel,
+      config_updated_at: Date.now()
+    });
+    if(clearMode){
+      $("freeKeyUrlInput").value = "";
+      $("freeKeyLabelInput").value = "";
+      $("freeKeyStatus").textContent = "Free key link cleared";
+      showToast("FREE KEY LINK CLEARED");
+    }else{
+      $("freeKeyStatus").textContent = "Saved: " + rawUrl;
+      showToast("✅ FREE KEY LINK UPDATED LIVE");
+    }
+  }catch(err){
+    console.error(err);
+    showToast("❌ FREE KEY SAVE FAILED");
+  }
+}
+
+async function saveSetupVideoLink(clearMode=false){
+  const rawUrl = clearMode ? "" : $("setupVideoUrlInput").value.trim();
+  const rawLabel = clearMode ? "SETUP VIDEO" : ($("setupVideoLabelInput").value.trim() || "SETUP VIDEO");
+  if(!clearMode && !/^https?:\/\/\S+/i.test(rawUrl)){
+    showToast("VALID SETUP VIDEO LINK DAALEIN (https://...)");
+    return;
+  }
+  try{
+    const existingCfg = (await db("app_config")) || {};
+    await db("app_config", "PUT", {
+      ...existingCfg,
+      setup_video_url: rawUrl,
+      setup_video_label: rawLabel,
+      config_updated_at: Date.now()
+    });
+    if(clearMode){
+      $("setupVideoUrlInput").value = "";
+      $("setupVideoLabelInput").value = "";
+      $("setupVideoStatus").textContent = "Setup video link cleared";
+      showToast("SETUP VIDEO LINK CLEARED");
+    }else{
+      $("setupVideoStatus").textContent = "Saved: " + rawUrl;
+      showToast("✅ SETUP VIDEO LINK UPDATED LIVE");
+    }
+  }catch(err){
+    console.error(err);
+    showToast("❌ SETUP VIDEO SAVE FAILED");
+  }
+}
+
+$("saveFreeKeyBtn").addEventListener("click", ()=>saveFreeKeyLink(false));
+$("clearFreeKeyBtn").addEventListener("click", ()=>saveFreeKeyLink(true));
+$("saveSetupVideoBtn").addEventListener("click", ()=>saveSetupVideoLink(false));
+$("clearSetupVideoBtn").addEventListener("click", ()=>saveSetupVideoLink(true));
+
 async function loadButtonConfigs(){
   try{
     const cfg=await db("app_config");
     if(!cfg) return;
+
+    const fkUrl = String(cfg.free_key_url || "").trim();
+    const fkLbl = String(cfg.free_key_label || "").trim();
+    if($("freeKeyUrlInput")) $("freeKeyUrlInput").value = fkUrl;
+    if($("freeKeyLabelInput")) $("freeKeyLabelInput").value = fkLbl;
+    if($("freeKeyStatus")) $("freeKeyStatus").textContent = fkUrl ? ("Active: " + fkUrl) : "No free key link set";
+
+    const svUrl = String(cfg.setup_video_url || "").trim();
+    const svLbl = String(cfg.setup_video_label || "").trim();
+    if($("setupVideoUrlInput")) $("setupVideoUrlInput").value = svUrl;
+    if($("setupVideoLabelInput")) $("setupVideoLabelInput").value = svLbl;
+    if($("setupVideoStatus")) $("setupVideoStatus").textContent = svUrl ? ("Active: " + svUrl) : "No setup video link set";
+
     const bc=cfg.button_configs||cfg.hex_buttons||{};
     if(bc.drag_headshot_80){
       if(bc.drag_headshot_80.label) $("hs80Label").value=bc.drag_headshot_80.label;
