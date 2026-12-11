@@ -158,9 +158,10 @@ button,input,label,select{font:inherit}
   font-size:16px;font-weight:900;letter-spacing:.9px;color:#e0f2fe;margin:0 0 12px;text-transform:uppercase
 }
 .grid{display:grid;gap:10px}
-.days{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:12px}
+.days{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px}
 .slots{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:10px}
 .two-col{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px}
+.custom-key-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-bottom:12px}
 .btn{
   min-width:0;min-height:46px;padding:11px 8px;border:1.4px solid transparent;border-radius:14px;
   font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
@@ -259,17 +260,15 @@ button,input,label,select{font:inherit}
 @media(min-width:560px){
   body{padding:22px 18px 42px}.card{padding:21px;margin-bottom:18px}
   .menu-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .days{grid-template-columns:repeat(6,minmax(0,1fr))}
   .key-actions{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
 @media(max-width:560px){
   .slots{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:520px){
-  .days{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
 @media(max-width:460px){
   .zip-grid{grid-template-columns:1fr}
-  .vip-row{grid-template-columns:1fr}
+  .vip-row,.custom-key-row{grid-template-columns:1fr}
 }
 .toast{
   position:fixed;left:50%;top:18px;bottom:auto;transform:translateX(-50%);
@@ -500,16 +499,34 @@ button,input,label,select{font:inherit}
     <div class="menu-panel" id="menu2">
       <section class="card">
         <h2 class="section-title">Menu 2 — Key Generator &amp; Device ID Manager</h2>
-        <span class="field-label">1. Select Duration</span>
+        <span class="field-label">1. Select Duration (Hours / Days / Custom)</span>
         <div class="grid days" id="daysGroup">
-          <button class="btn btn-dark selected" data-days="0.5" data-label="12H">12 HOURS</button>
-          <button class="btn btn-dark" data-days="3" data-label="3D">3 DAYS</button>
-          <button class="btn btn-dark" data-days="7" data-label="7D">7 DAYS</button>
-          <button class="btn btn-dark" data-days="15" data-label="15D">15 DAYS</button>
-          <button class="btn btn-dark" data-days="30" data-label="30D">30 DAYS</button>
+          <button type="button" class="btn btn-dark selected" data-days="0.5" data-label="12H">12 HOURS</button>
+          <button type="button" class="btn btn-dark" data-days="3" data-label="3D">3 DAYS</button>
+          <button type="button" class="btn btn-dark" data-days="7" data-label="7D">7 DAYS</button>
+          <button type="button" class="btn btn-dark" data-days="15" data-label="15D">15 DAYS</button>
+          <button type="button" class="btn btn-dark" data-days="30" data-label="30D">30 DAYS</button>
+          <button type="button" class="btn btn-dark" data-days="custom" data-label="CUSTOM">CUSTOM</button>
         </div>
 
-        <span class="field-label">2. Device Limit Per Key (Kitne Logon Ke Liye)</span>
+        <div id="customDurationWrap" style="display:none" class="field-gap">
+          <label class="field-label" for="customDurationValue">Custom Time Duration &amp; Unit</label>
+          <div class="grid two-col" style="margin-bottom:0">
+            <input class="field" type="number" id="customDurationValue" min="0.1" step="any" value="24" placeholder="e.g. 6, 48, 10">
+            <select class="field" id="customDurationUnit" style="appearance:auto;-webkit-appearance:menulist">
+              <option value="hours">HOURS (GHANTE)</option>
+              <option value="days">DAYS (DIN)</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="field-label" for="customKeyNameInput">2. Key Name (Custom Name Ya Random)</label>
+        <div class="custom-key-row">
+          <input class="field" type="text" id="customKeyNameInput" placeholder="Khud ka key naam likhein ya khali chhodein (Random)">
+          <button type="button" class="btn btn-amber" id="randomKeyNameBtn">RANDOM KEY</button>
+        </div>
+
+        <span class="field-label">3. Device Limit Per Key (Kitne Logon Ke Liye)</span>
         <div class="grid slots" id="slotLimitGroup">
           <button type="button" class="btn btn-dark selected" data-limit="1">1 DEVICE</button>
           <button type="button" class="btn btn-dark" data-limit="5">5 DEVICES</button>
@@ -631,7 +648,7 @@ const KEY_FIELD_NAMES = new Set([
   "utr", "payer_name", "key"
 ]);
 
-let selectedDays = 0.5;
+let selectedDaysMode = "0.5";
 let selectedLabel = "12H";
 let selectedLimitMode = "1";
 let refreshTimer = null;
@@ -773,17 +790,39 @@ $("menuTabs").addEventListener("click", e=>{
 function safeText(value){
   return String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-function selectGroup(group,attribute,value){
-  document.querySelectorAll(`#${group} button`).forEach(button=>{
-    button.classList.toggle("selected",Number(button.dataset[attribute])===value);
-  });
-}
+
 $("daysGroup").addEventListener("click",e=>{
   const button=e.target.closest("button[data-days]"); if(!button)return;
-  selectedDays=Number(button.dataset.days);
-  selectedLabel=String(button.dataset.label || (selectedDays===0.5 ? "12H" : `${selectedDays}D`));
-  selectGroup("daysGroup","days",selectedDays);
+  selectedDaysMode = String(button.dataset.days || "0.5");
+  document.querySelectorAll("#daysGroup button").forEach(btn=>{
+    btn.classList.toggle("selected", btn === button);
+  });
+  const isCustom = selectedDaysMode === "custom";
+  $("customDurationWrap").style.display = isCustom ? "block" : "none";
+  if(!isCustom){
+    const num = Number(selectedDaysMode);
+    selectedLabel = String(button.dataset.label || (num === 0.5 ? "12H" : `${num}D`));
+  }else{
+    const info = getDurationConfig();
+    selectedLabel = info.label;
+  }
 });
+
+function getDurationConfig(){
+  if(selectedDaysMode === "custom"){
+    const rawVal = parseFloat($("customDurationValue").value);
+    const val = (!Number.isNaN(rawVal) && rawVal > 0) ? rawVal : 1;
+    const unit = $("customDurationUnit").value === "hours" ? "hours" : "days";
+    const days = unit === "hours" ? (val / 24) : val;
+    const cleanNum = Number.isInteger(val) ? String(val) : String(Number(val.toFixed(2)));
+    const label = unit === "hours" ? `${cleanNum}H` : `${cleanNum}D`;
+    return { days, label };
+  }
+  const days = Number(selectedDaysMode);
+  const safeDays = (!Number.isNaN(days) && days > 0) ? days : 0.5;
+  const label = safeDays === 0.5 ? "12H" : `${safeDays}D`;
+  return { days: safeDays, label };
+}
 
 $("slotLimitGroup").addEventListener("click",e=>{
   const button=e.target.closest("button[data-limit]"); if(!button)return;
@@ -1189,14 +1228,39 @@ function generateBindingId(){
 }
 
 function randomKeyString(labelOverride, maxDevicesOverride){
-  const lbl = labelOverride || selectedLabel;
+  const lbl = labelOverride || getDurationConfig().label;
   const maxDev = typeof maxDevicesOverride === "number" ? maxDevicesOverride : getSelectedMaxDevices();
   const slotTag = maxDev === 0 ? "UNL" : `${maxDev}DEV`;
   const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const bytes=new Uint8Array(8); crypto.getRandomValues(bytes);
   const part=(start)=>Array.from(bytes.slice(start,start+4),n=>chars[n%chars.length]).join("");
-  return `UP-${lbl}-${slotTag}-${part(0)}-${part(4)}`;
+  return `DG-${lbl}-${slotTag}-${part(0)}-${part(4)}`;
 }
+
+function sanitizeCustomKeyInput(rawInput){
+  const cleaned = String(rawInput || "")
+    .trim()
+    .toUpperCase()
+    .replace(/\s+/g, "-")
+    .replace(/[^A-Z0-9_-]/g, "")
+    .replace(/-{2,}/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return cleaned;
+}
+
+function randomShortSuffix(){
+  const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes=new Uint8Array(4);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, n=>chars[n%chars.length]).join("");
+}
+
+$("randomKeyNameBtn").addEventListener("click",()=>{
+  const { label } = getDurationConfig();
+  const maxDev = getSelectedMaxDevices();
+  $("customKeyNameInput").value = randomKeyString(label, maxDev);
+  showToast("RANDOM KEY NAME FILLED");
+});
 
 async function unbindKeyDevice(key){
   const path=`keys/${encodeURIComponent(key)}`;
@@ -1428,19 +1492,36 @@ async function loadButtonConfigs(){
 async function generateAndSaveKey(){
   const button=$("generateBtn"); button.disabled=true; button.textContent="SAVING...";
   try{
+    const { days, label } = getDurationConfig();
     const maxDevices = getSelectedMaxDevices();
-    let key=randomKeyString(selectedLabel, maxDevices);
-    while(await db(`keys/${encodeURIComponent(key)}`)) key=randomKeyString(selectedLabel, maxDevices);
-    const now=Date.now(), durationMs=selectedDays*86400000, expiry=now+durationMs;
+    const rawCustomName = sanitizeCustomKeyInput($("customKeyNameInput").value);
+    let key = "";
+
+    if(rawCustomName){
+      key = rawCustomName;
+      if(await db(`keys/${encodeURIComponent(key)}`) || revokedSet.has(key)){
+        key = `${rawCustomName}-${randomShortSuffix()}`;
+        while(await db(`keys/${encodeURIComponent(key)}`) || revokedSet.has(key)){
+          key = `${rawCustomName}-${randomShortSuffix()}`;
+        }
+      }
+    }else{
+      key = randomKeyString(label, maxDevices);
+      while(await db(`keys/${encodeURIComponent(key)}`) || revokedSet.has(key)){
+        key = randomKeyString(label, maxDevices);
+      }
+    }
+
+    const now=Date.now(), durationMs=days*86400000, expiry=now+durationMs;
     const assignedId=generateBindingId();
     await db(`keys/${encodeURIComponent(key)}`,"PUT",{
-      key,active:true,status:"active",days:selectedDays,duration_label:selectedLabel,
+      key,active:true,status:"active",days,duration_label:label,
       max_devices:maxDevices,bound_devices:{},bound_id:assignedId,bound_device:"",device_bound_at:0,
       created_at:now,expiry
     });
     $("generatedKeyOutput").value=key;
     const slotText = maxDevices === 0 ? "UNLIMITED DEVICES" : `${maxDevices} DEVICE(S)`;
-    showToast(`SUCCESS: ${selectedLabel} • ${slotText} • ${assignedId}`);
+    showToast(`SUCCESS: ${key} • ${label} • ${slotText}`);
     await syncAllCollections();
   }catch(error){console.error(error);showToast("KEY SAVE FAILED — CHECK FIREBASE RULES");}
   finally{button.disabled=false;button.textContent="GENERATE KEY";}
