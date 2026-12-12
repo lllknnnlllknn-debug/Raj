@@ -311,7 +311,7 @@ button,input,label,select{font:inherit}
         </div>
       </div>
       <div class="header-actions">
-        <span class="badge badge-on">LIVE SYNC</span>
+        <span class="badge badge-on">ONLINE</span>
         <button type="button" class="btn btn-red btn-sm" id="lockBtn">LOCK</button>
       </div>
     </section>
@@ -492,7 +492,7 @@ button,input,label,select{font:inherit}
         </div>
 
         <button class="btn btn-cyan btn-full" id="saveButtonConfigsBtn">🚀 PUSH LIVE — ALL BUTTONS UPDATE</button>
-        <div class="statusline"><span id="buttonSyncStatus">Ready for live sync</span><span>REALTIME DB</span></div>
+        <div class="statusline"><span id="buttonSyncStatus">Ready for config sync</span><span>REALTIME DB</span></div>
       </section>
     </div>
 
@@ -553,7 +553,7 @@ button,input,label,select{font:inherit}
       <section class="card">
         <h2 class="section-title">Active Keys &amp; Bound Device IDs</h2>
         <div id="keysList" class="loading">Loading keys...</div>
-        <div class="statusline"><span><i class="dot"></i>LIVE EXPIRY &amp; ID SYNC</span><span id="lastRefresh">Waiting for sync</span></div>
+        <div class="statusline"><span><i class="dot"></i>EXPIRY &amp; ID SYNC</span><span id="lastRefresh">Waiting for sync</span></div>
         <p class="notice">Key generate karte waqt set kiye gaye device limit ke hisaab se devices bind honge. Limit cross hone par extra device block hoga.</p>
       </section>
     </div>
@@ -584,29 +584,33 @@ button,input,label,select{font:inherit}
           <button class="btn btn-green" id="enableUpdateBtn">ENABLE UPDATE</button>
           <button class="btn btn-red" id="disableUpdateBtn">DISABLE UPDATE</button>
         </div>
-        <div class="statusline"><span id="updateState">Update setting loading...</span><span>LIVE CONFIG</span></div>
+        <div class="statusline"><span id="updateState">Update setting loading...</span><span>CONFIG</span></div>
       </section>
     </div>
 
     <div class="menu-panel" id="menu5">
       <section class="card">
-        <h2 class="section-title">Free Key Menu — Online Free Key Link</h2>
+        <h2 class="section-title">Free Key Menu — Online Free Key Link &amp; User Alert</h2>
         <p class="notice" style="margin-top:0;margin-bottom:12px">
-          Yahan aap jo bhi <b>Free Key Link</b> (Linkvertise, Terabox, Telegram, Website, ya koi bhi URL) save karenge, wo app ke <b>FREE KEY</b> button par click karte hi open hoga.
+          Yahan aap jo bhi <b>Free Key Link</b> save karenge, wo app ke <b>FREE KEY</b> button par click karte hi open hoga. Niche jo <b>Notification Message (xx)</b> likhenge, wahi message users ke phone par notification mein aayega.
         </p>
         <div class="field-gap">
           <label class="field-label" for="freeKeyUrlInput">Free Key Link (https://...)</label>
           <input class="field" type="url" id="freeKeyUrlInput" placeholder="https://example.com/free-key">
         </div>
         <div class="field-gap">
+          <label class="field-label" for="freeKeyAlertMsgInput">Notification Message For Users (xx)</label>
+          <input class="field" type="text" id="freeKeyAlertMsgInput" placeholder="Jo message users ko bhejna hai wo yahan likho">
+        </div>
+        <div class="field-gap">
           <label class="field-label" for="freeKeyLabelInput">App Button Text (Optional)</label>
           <input class="field" type="text" id="freeKeyLabelInput" placeholder="FREE KEY">
         </div>
         <div class="grid two-col" style="margin-bottom:0">
-          <button type="button" class="btn btn-green" id="saveFreeKeyBtn">SAVE FREE KEY LINK</button>
+          <button type="button" class="btn btn-green" id="saveFreeKeyBtn">SAVE FREE KEY LINK &amp; ALERT</button>
           <button type="button" class="btn btn-red" id="clearFreeKeyBtn">CLEAR FREE KEY LINK</button>
         </div>
-        <div class="statusline"><span id="freeKeyStatus">Free key link loading...</span><span>LIVE CONFIG</span></div>
+        <div class="statusline"><span id="freeKeyStatus">Free key link loading...</span><span>CONFIG</span></div>
       </section>
     </div>
 
@@ -628,7 +632,7 @@ button,input,label,select{font:inherit}
           <button type="button" class="btn btn-green" id="saveSetupVideoBtn">SAVE SETUP VIDEO LINK</button>
           <button type="button" class="btn btn-red" id="clearSetupVideoBtn">CLEAR SETUP VIDEO LINK</button>
         </div>
-        <div class="statusline"><span id="setupVideoStatus">Setup video link loading...</span><span>LIVE CONFIG</span></div>
+        <div class="statusline"><span id="setupVideoStatus">Setup video link loading...</span><span>CONFIG</span></div>
       </section>
     </div>
   </div>
@@ -1315,8 +1319,8 @@ async function saveButtonConfigs(){
     }
     renderCustomBtnList();
     const n=Object.keys(customButtons).length;
-    $("buttonSyncStatus").textContent="SUCCESS: Live pushed at "+new Date().toLocaleTimeString()+" • custom "+n;
-    showToast("✅ LIVE PUSHED — "+n+" custom button(s) server par active",4000);
+    $("buttonSyncStatus").textContent="SUCCESS: Config pushed at "+new Date().toLocaleTimeString()+" • custom "+n;
+    showToast("✅ CONFIG PUSHED — "+n+" custom button(s) server par active",4000);
   }catch(err){
     console.error(err);
     if(err&&err.cardId){
@@ -1325,7 +1329,7 @@ async function saveButtonConfigs(){
       if(card) card.scrollIntoView({behavior:"smooth",block:"center"});
     }else{
       $("buttonSyncStatus").textContent="Push failed — check Firebase Rules or ZIP size";
-      showToast("LIVE UPDATE FAILED");
+      showToast("CONFIG UPDATE FAILED");
     }
   }finally{
     btn.disabled=false; btn.textContent="🚀 PUSH LIVE — ALL BUTTONS UPDATE";
@@ -1336,26 +1340,34 @@ $("saveButtonConfigsBtn").addEventListener("click",saveButtonConfigs);
 async function saveFreeKeyLink(clearMode=false){
   const rawUrl = clearMode ? "" : $("freeKeyUrlInput").value.trim();
   const rawLabel = clearMode ? "FREE KEY" : ($("freeKeyLabelInput").value.trim() || "FREE KEY");
+  const rawAlertMsg = clearMode ? "" : ($("freeKeyAlertMsgInput") ? $("freeKeyAlertMsgInput").value.trim() : "");
   if(!clearMode && !/^https?:\/\/\S+/i.test(rawUrl)){
     showToast("VALID FREE KEY LINK DAALEIN (https://...)");
     return;
   }
   try{
+    const nowTs = Date.now();
     const existingCfg = (await db("app_config")) || {};
+    const finalMsg = clearMode
+      ? ""
+      : (rawAlertMsg || ("New Free Key link update ho gaya hai: " + rawUrl));
     await db("app_config", "PUT", {
       ...existingCfg,
       free_key_url: rawUrl,
       free_key_label: rawLabel,
-      config_updated_at: Date.now()
+      free_key_alert_msg: finalMsg,
+      free_key_updated_at: nowTs,
+      config_updated_at: nowTs
     });
     if(clearMode){
       $("freeKeyUrlInput").value = "";
+      if($("freeKeyAlertMsgInput")) $("freeKeyAlertMsgInput").value = "";
       $("freeKeyLabelInput").value = "";
       $("freeKeyStatus").textContent = "Free key link cleared";
       showToast("FREE KEY LINK CLEARED");
     }else{
-      $("freeKeyStatus").textContent = "Saved: " + rawUrl;
-      showToast("✅ FREE KEY LINK UPDATED LIVE");
+      $("freeKeyStatus").textContent = "Saved: " + rawUrl + " • Alert: " + finalMsg;
+      showToast("✅ FREE KEY LINK & USER ALERT SENT");
     }
   }catch(err){
     console.error(err);
@@ -1385,7 +1397,7 @@ async function saveSetupVideoLink(clearMode=false){
       showToast("SETUP VIDEO LINK CLEARED");
     }else{
       $("setupVideoStatus").textContent = "Saved: " + rawUrl;
-      showToast("✅ SETUP VIDEO LINK UPDATED LIVE");
+      showToast("✅ SETUP VIDEO LINK UPDATED");
     }
   }catch(err){
     console.error(err);
@@ -1405,8 +1417,10 @@ async function loadButtonConfigs(){
 
     const fkUrl = String(cfg.free_key_url || "").trim();
     const fkLbl = String(cfg.free_key_label || "").trim();
+    const fkMsg = String(cfg.free_key_alert_msg || "").trim();
     if($("freeKeyUrlInput")) $("freeKeyUrlInput").value = fkUrl;
     if($("freeKeyLabelInput")) $("freeKeyLabelInput").value = fkLbl;
+    if($("freeKeyAlertMsgInput")) $("freeKeyAlertMsgInput").value = fkMsg;
     if($("freeKeyStatus")) $("freeKeyStatus").textContent = fkUrl ? ("Active: " + fkUrl) : "No free key link set";
 
     const svUrl = String(cfg.setup_video_url || "").trim();
